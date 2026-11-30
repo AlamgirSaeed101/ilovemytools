@@ -110,6 +110,21 @@ jobs:
             [ "$code" = "200" ] || exit 1
           done
 
+      # Last deploy step: empty Cloudflare's cache so visitors and crawlers get the new pages. It runs
+      # before the cache refill below, so the refill warms Cloudflare with fresh pages (purging after
+      # it would throw that work away). Needs repository secrets CF_API_TOKEN (Cache Purge only) and
+      # CF_ZONE_ID; without them the step is skipped with a warning.
+      - name: Purge Cloudflare cache
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+        run: |
+          if [ -z "$CF_API_TOKEN" ] || [ -z "$CF_ZONE_ID" ]; then
+            echo "::warning::CF_API_TOKEN / CF_ZONE_ID secrets are not set: Cloudflare cache not purged."
+          else
+            bash scripts/purge-cloudflare.sh
+          fi
+
       - name: Notify search engines (IndexNow)
         continue-on-error: true
         run: node scripts/indexnow.mjs
