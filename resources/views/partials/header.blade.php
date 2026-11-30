@@ -14,11 +14,12 @@
             </ul>
         </nav>
 
-        {{-- Plain links to every language, for crawlers and visitors without JavaScript. --}}
+        {{-- Plain links to the ready languages (config locales.supported.*.ready), for crawlers and
+             visitors without JavaScript. Not-ready languages stay reachable by URL but are not linked. --}}
         <nav class="lang-list" aria-label="{{ t('Language') }}">
             <ul>
-                @foreach (\App\Support\Locale::all() as $code => $lang)
-                    <li><a href="{{ \App\Support\Locale::url($seo->path ?? '/', $code) }}" hreflang="{{ \App\Support\Locale::hreflang($code) }}" lang="{{ $code }}" @if ($code === \App\Support\Locale::current()) aria-current="true" @endif>{{ $lang['native'] }}</a></li>
+                @foreach (array_intersect_key(\App\Support\Locale::all(), array_flip(\App\Support\Locale::ready())) as $code => $lang)
+                    <li><a href="{{ \App\Support\Locale::url($seo->path ?? '/', $code) }}" hreflang="{{ \App\Support\Locale::hreflang($code) }}" lang="{{ \App\Support\Locale::hreflang($code) }}" @if ($code === \App\Support\Locale::current()) aria-current="true" @endif>{{ $lang['native'] }}</a></li>
                 @endforeach
             </ul>
         </nav>

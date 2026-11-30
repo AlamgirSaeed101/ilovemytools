@@ -93,7 +93,7 @@ class TranslationsTest extends TestCase
         $this->assertStringContainsString('dir="'.$dir.'"', $html);
         $this->assertStringContainsString('<link rel="canonical" href="https://toolzy.test/'.$code.'/merge-pdf">', $html);
         $this->assertStringContainsString(e($tools['merge-pdf']['h1']), $html);
-        // Indexable languages carry hreflang; the others are noindex with none (config locales.indexable).
+        // Indexable languages carry hreflang; the others are noindex with none (config locales.supported.*.ready).
         if (Locale::isIndexable($code)) {
             $this->assertStringContainsString('hreflang="x-default"', $html);
         } else {

@@ -1524,5 +1524,10 @@
     "Yellow": "Amarelo",
     "Orange": "Laranja",
     "Green": "Verde",
-    "Pink": "Rosa"
+    "Pink": "Rosa",
+    "FEATURED WEBSITE": "SITE EM DESTAQUE",
+    "Discover {name}": "Conheça o {name}",
+    "Explore {name} on its official website.": "Explore o {name} no site oficial.",
+    "Visit {name}": "Visitar o {name}",
+    "(opens in a new tab)": "(abre numa nova aba)"
 }

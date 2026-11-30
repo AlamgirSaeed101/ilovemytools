@@ -103,7 +103,7 @@ class SiteData
             'locale' => $locale,
             'dir' => Locale::dir($locale),
             'defaultLocale' => Locale::default(),
-            // Languages search engines may index (config locales.indexable); the client mirrors Seo's rules.
+            // Ready languages (config locales.supported.*.ready): indexable, in hreflang and the menu.
             'indexable' => Locale::indexable(),
             'prefix' => Locale::prefix($locale),
             'locales' => collect(Locale::all())->map(fn (array $l, string $code) => [
@@ -112,6 +112,7 @@ class SiteData
                 'native' => $l['native'],
                 'dir' => $l['dir'],
                 'hreflang' => Locale::hreflang($code),
+                'ready' => in_array($code, Locale::ready(), true),
             ])->values()->all(),
             'ui' => (object) Locale::ui($locale),
             'contactEmail' => (string) config('site.contact_email'),
@@ -129,6 +130,8 @@ class SiteData
             'author' => self::author(),
             // English About page only (the indexed version): plain answers about the brand.
             'brandFaqs' => Locale::current() === Locale::default() ? BrandFaq::all() : [],
+            // Home page "Featured website" banner on/off (config site.featured_banner).
+            'featuredBanner' => (bool) config('site.featured_banner'),
             'ads' => [
                 'client' => Ads::liveClient(),
                 'placeholders' => Ads::showPlaceholders(),

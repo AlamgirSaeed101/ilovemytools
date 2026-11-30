@@ -1572,5 +1572,10 @@
     "Yellow": "Żółty",
     "Orange": "Pomarańczowy",
     "Green": "Zielony",
-    "Pink": "Różowy"
+    "Pink": "Różowy",
+    "FEATURED WEBSITE": "POLECANA STRONA",
+    "Discover {name}": "Poznaj {name}",
+    "Explore {name} on its official website.": "Poznaj {name} na oficjalnej stronie.",
+    "Visit {name}": "Odwiedź {name}",
+    "(opens in a new tab)": "(otwiera się w nowej karcie)"
 }

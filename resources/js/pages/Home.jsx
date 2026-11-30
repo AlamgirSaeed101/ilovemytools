@@ -214,7 +214,6 @@ export default function Home() {
             </section>
 
             <div className="shell">
-                <FeaturedBanner />
                 <AdSlot key="home-header" position="header" />
 
                 {/* ---------- Browse tools (category cards) ---------- */}
@@ -398,7 +397,13 @@ export default function Home() {
                 </Suspense>
 
                 {/* The newest hand-written guides. Plain links: guides are English only, so no language prefix. */}
-                {site.guides?.length > 0 && (
+                {/* Guides are English only: other languages get just the translated link to the hub. */}
+                {site.guides?.length > 0 && site.locale !== site.defaultLocale && (
+                    <p className="my-14">
+                        <a href="/guides">{t('All guides')}</a>
+                    </p>
+                )}
+                {site.guides?.length > 0 && site.locale === site.defaultLocale && (
                     <section className="cv-auto my-14" aria-labelledby="home-guides-heading">
                         <h2 id="home-guides-heading" className={`${sectionTitle} mb-4`}>
                             {t('Latest guides')}
@@ -446,6 +451,8 @@ export default function Home() {
                         </div>
                     </section>
                 )}
+
+                {site.featuredBanner !== false && <FeaturedBanner />}
             </div>
         </>
     );

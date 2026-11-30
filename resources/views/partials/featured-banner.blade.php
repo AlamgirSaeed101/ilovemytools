@@ -1,11 +1,12 @@
-{{-- "Featured website" banner (home page). Same markup as resources/js/components/FeaturedBanner.jsx. --}}
-<section class="feature-banner" aria-labelledby="feature-banner-heading" lang="en">
+{{-- "Featured website" banner (home page, below the FAQ; config site.featured_banner). A sponsored
+     link, so rel="sponsored". Same markup as resources/js/components/FeaturedBanner.jsx. --}}
+<section class="feature-banner" aria-labelledby="feature-banner-heading">
     <div class="feature-banner__body">
-        <p class="feature-banner__label">FEATURED WEBSITE</p>
-        <h2 id="feature-banner-heading" class="feature-banner__title">Discover NashemanBot</h2>
-        <p class="feature-banner__text">Explore NashemanBot on its official website.</p>
+        <p class="feature-banner__label">{{ t('FEATURED WEBSITE') }}</p>
+        <h2 id="feature-banner-heading" class="feature-banner__title">{{ t('Discover {name}', ['name' => 'NashemanBot']) }}</h2>
+        <p class="feature-banner__text">{{ t('Explore {name} on its official website.', ['name' => 'NashemanBot']) }}</p>
         <div class="feature-banner__actions">
-            <a class="feature-banner__button" href="https://nashemanbot.io/" target="_blank" rel="noopener noreferrer">Visit NashemanBot <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="feature-banner__button" href="https://nashemanbot.io/" target="_blank" rel="sponsored noopener">{{ t('Visit {name}', ['name' => 'NashemanBot']) }} <span aria-hidden="true">↗</span><span class="sr-only"> {{ t('(opens in a new tab)') }}</span></a>
             <span class="feature-banner__domain">nashemanbot.io</span>
         </div>
     </div>

@@ -34,7 +34,7 @@ class SeoFilesController extends Controller
         $latest = (string) \App\Support\Guides::all()->max('updated');
 
         // Only canonical, indexable URLs: home, tools and categories in each indexable language
-        // (config locales.indexable) with hreflang between them, legal pages in English only, then
+        // (config locales.supported.*.ready) with hreflang between them, legal pages in English only, then
         // the English guides. Noindex languages and /{lang}/guides/* never appear.
         $localized = [['/', $latest, '1.0']];
         foreach ($this->registry->all() as $tool) {

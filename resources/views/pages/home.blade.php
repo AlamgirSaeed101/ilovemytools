@@ -10,8 +10,6 @@
     </section>
 
     <div class="shell">
-        @include('partials.featured-banner')
-
         @foreach ($categories as $slug => $category)
             <section class="section" id="{{ $slug }}" aria-labelledby="heading-{{ $slug }}">
                 <div class="section__head">
@@ -26,7 +24,11 @@
             </section>
         @endforeach
 
-        {{-- The newest hand-written guides (English only), so every home page links into them. --}}
+        {{-- The newest hand-written guides. Guides are English only, so other languages show just the
+             translated link to the guides hub instead of English titles on a German or Italian page. --}}
+        @if (\App\Support\Locale::current() !== \App\Support\Locale::default())
+        <p class="section"><a href="{{ url('/guides') }}">{{ t('All guides') }}</a></p>
+        @else
         <section class="section cv-auto" aria-labelledby="home-guides-heading">
             <h2 id="home-guides-heading" class="section__title">{{ t('Latest guides') }}</h2>
             <ul class="guide-links">
@@ -39,6 +41,7 @@
             </ul>
             <p><a href="{{ url('/guides') }}">{{ t('All guides') }}</a></p>
         </section>
+        @endif
 
         <section class="section prose cv-auto" aria-labelledby="why-heading">
             <h2 id="why-heading">{{ t('Free tools people can trust') }}</h2>
@@ -56,5 +59,9 @@
                 @endforeach
             </div>
         </section>
+
+        @if (config('site.featured_banner'))
+            @include('partials.featured-banner')
+        @endif
     </div>
 @endsection

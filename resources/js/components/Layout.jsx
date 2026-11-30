@@ -186,18 +186,26 @@ function useLanguageHref() {
     };
 }
 
+/**
+ * Languages offered in the menus: only the "ready" ones (config locales.supported.*.ready, the same
+ * switch that controls indexing, hreflang and the sitemap). Not-ready languages stay reachable by URL.
+ */
+function menuLocales(site) {
+    return site.locales.filter((l) => l.ready !== false);
+}
+
 /** Plain list of language links, used in the mobile menu and the footer. */
 function LanguageLinks({ className, linkClass }) {
     const site = getSite();
     const hrefFor = useLanguageHref();
     return (
         <ul className={className} aria-label={t('Languages')}>
-            {site.locales.map((l) => (
+            {menuLocales(site).map((l) => (
                 <li key={l.code}>
                     <a
                         href={hrefFor(l.code)}
                         hrefLang={l.hreflang}
-                        lang={l.code}
+                        lang={l.hreflang}
                         dir={l.dir}
                         aria-current={l.code === site.locale ? 'true' : undefined}
                         className={linkClass}
@@ -220,7 +228,7 @@ function LanguageMenu() {
 
     const current = site.locales.find((l) => l.code === site.locale);
     // One column of native names, ordered by their English name (Arabic, Chinese, English, French…).
-    const sorted = [...site.locales].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    const sorted = [...menuLocales(site)].sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
     // On phones the panel is placed against the (sticky) header so it spans the screen
     // instead of hanging off the button and running past the left edge.
@@ -248,7 +256,7 @@ function LanguageMenu() {
                                 <a
                                     href={hrefFor(l.code)}
                                     hrefLang={l.hreflang}
-                                    lang={l.code}
+                                    lang={l.hreflang}
                                     dir={l.dir}
                                     aria-current={l.code === site.locale ? 'true' : undefined}
                                     className="flex items-center justify-between gap-3 px-6 py-3.5 text-[0.95rem] text-ink no-underline transition-colors hover:bg-surface-2 aria-[current]:bg-surface-2"

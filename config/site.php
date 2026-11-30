@@ -13,6 +13,10 @@ return [
     // Shown everywhere except the logo image; matches the domain ilovemytools.store.
     'name' => env('APP_NAME', 'ILoveMyTools'),
 
+    // Home page "Featured website" banner (NashemanBot, a sponsored link). Shown below the FAQ; set to
+    // false to hide it everywhere (server page and React app).
+    'featured_banner' => true,
+
     'tagline' => env('SITE_TAGLINE', 'Free Online Tools - Fast, Private, No Sign Up'),
 
     'description' => env(

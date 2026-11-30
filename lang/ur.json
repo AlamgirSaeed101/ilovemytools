@@ -1524,5 +1524,10 @@
     "Yellow": "پیلا",
     "Orange": "نارنجی",
     "Green": "سبز",
-    "Pink": "گلابی"
+    "Pink": "گلابی",
+    "FEATURED WEBSITE": "نمایاں ویب سائٹ",
+    "Discover {name}": "{name} دریافت کریں",
+    "Explore {name} on its official website.": "{name} کو اس کی سرکاری ویب سائٹ پر دیکھیں۔",
+    "Visit {name}": "{name} پر جائیں",
+    "(opens in a new tab)": "(نئے ٹیب میں کھلتا ہے)"
 }

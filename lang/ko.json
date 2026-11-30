@@ -1500,5 +1500,10 @@
     "Yellow": "노랑",
     "Orange": "주황",
     "Green": "초록",
-    "Pink": "분홍"
+    "Pink": "분홍",
+    "FEATURED WEBSITE": "추천 웹사이트",
+    "Discover {name}": "{name} 알아보기",
+    "Explore {name} on its official website.": "공식 웹사이트에서 {name}을(를) 살펴보세요.",
+    "Visit {name}": "{name} 방문하기",
+    "(opens in a new tab)": "(새 탭에서 열림)"
 }

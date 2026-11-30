@@ -1,11 +1,10 @@
-// "Featured website" banner on the home page, between the introduction and the first tools section.
-// Same markup and classes as resources/views/partials/featured-banner.blade.php (the no-JS copy).
-// The copy is English on every language, so it is marked lang="en".
+// "Featured website" banner on the home page, below the FAQ (config site.featured_banner). It is a
+// sponsored link, so rel="sponsored". Same markup and classes as
+// resources/views/partials/featured-banner.blade.php (the no-JS copy); the text is translated.
+import { t } from '../lib/i18n.js';
+
 export const FEATURED = {
-    label: 'FEATURED WEBSITE',
-    heading: 'Discover NashemanBot',
-    description: 'Explore NashemanBot on its official website.',
-    button: 'Visit NashemanBot',
+    name: 'NashemanBot',
     domain: 'nashemanbot.io',
     url: 'https://nashemanbot.io/',
 };
@@ -42,17 +41,17 @@ export function FeaturedArt() {
 
 export default function FeaturedBanner() {
     return (
-        <section className="feature-banner" aria-labelledby="feature-banner-heading" lang="en">
+        <section className="feature-banner" aria-labelledby="feature-banner-heading">
             <div className="feature-banner__body">
-                <p className="feature-banner__label">{FEATURED.label}</p>
+                <p className="feature-banner__label">{t('FEATURED WEBSITE')}</p>
                 <h2 id="feature-banner-heading" className="feature-banner__title">
-                    {FEATURED.heading}
+                    {t('Discover {name}', { name: FEATURED.name })}
                 </h2>
-                <p className="feature-banner__text">{FEATURED.description}</p>
+                <p className="feature-banner__text">{t('Explore {name} on its official website.', { name: FEATURED.name })}</p>
                 <div className="feature-banner__actions">
-                    <a className="feature-banner__button" href={FEATURED.url} target="_blank" rel="noopener noreferrer">
-                        {FEATURED.button} <span aria-hidden="true">↗</span>
-                        <span className="sr-only"> (opens in a new tab)</span>
+                    <a className="feature-banner__button" href={FEATURED.url} target="_blank" rel="sponsored noopener">
+                        {t('Visit {name}', { name: FEATURED.name })} <span aria-hidden="true">↗</span>
+                        <span className="sr-only"> {t('(opens in a new tab)')}</span>
                     </a>
                     <span className="feature-banner__domain">{FEATURED.domain}</span>
                 </div>

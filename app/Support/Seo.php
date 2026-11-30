@@ -48,7 +48,7 @@ class Seo
         $this->schemas[] = $this->organizationSchema();
         $this->schemas[] = $this->websiteSchema();
 
-        // Languages outside config locales.indexable stay usable but aren't offered to search engines.
+        // Languages that are not ready (config locales.supported.*.ready) stay usable but aren't offered to search engines.
         if (! Locale::isIndexable()) {
             $this->noindex();
         }

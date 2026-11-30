@@ -140,8 +140,9 @@ class IndexingTest extends TestCase
             $this->assertStringContainsString('/guides/'.$guide['slug'].'"', $hub);
         }
 
-        $home = $this->get('/de')->assertOk()->getContent();
-        $this->assertStringContainsString('/guides/'.$guides->first()['slug'].'"', $home);
+        // The English home page lists the newest guides; German and Italian link the (English) hub.
+        $this->assertStringContainsString('/guides/'.$guides->first()['slug'].'"', $this->get('/')->assertOk()->getContent());
+        $this->assertStringContainsString('/guides"', $this->get('/de')->assertOk()->getContent());
 
         $first = $guides->first();
         $html = $this->get('/guides/'.$first['slug'])->getContent();

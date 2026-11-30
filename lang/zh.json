@@ -1500,5 +1500,10 @@
     "Yellow": "黃色",
     "Orange": "橙色",
     "Green": "綠色",
-    "Pink": "粉紅色"
+    "Pink": "粉紅色",
+    "FEATURED WEBSITE": "精選網站",
+    "Discover {name}": "探索 {name}",
+    "Explore {name} on its official website.": "在官方網站上探索 {name}。",
+    "Visit {name}": "前往 {name}",
+    "(opens in a new tab)": "(在新分頁開啟)"
 }

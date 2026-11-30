@@ -28,15 +28,20 @@ class Locale
     }
 
     /**
-     * Languages whose pages may be indexed (config locales.indexable); the default language always is.
+     * "Ready" languages (config locales.supported.*.ready): shown in the language menu, indexable,
+     * listed in hreflang and the sitemap. The default language always is.
      *
      * @return string[]
      */
     public static function indexable(): array
     {
-        $codes = (array) config('locales.indexable', self::codes());
+        return array_values(array_filter(self::codes(), fn (string $code) => $code === self::default() || (bool) (self::all()[$code]['ready'] ?? false)));
+    }
 
-        return array_values(array_filter(self::codes(), fn (string $code) => $code === self::default() || in_array($code, $codes, true)));
+    /** Same list as indexable(): the languages offered in the language menu. @return string[] */
+    public static function ready(): array
+    {
+        return self::indexable();
     }
 
     public static function isIndexable(?string $code = null): bool
