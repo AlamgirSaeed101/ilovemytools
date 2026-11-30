@@ -74,3 +74,44 @@ Indexable vs noindex languages; hreflang; sitemap count and contents; real 404 w
 - Make the 7 noindex languages indexable, or change hreflang/canonicals (geo.md).
 - Rename URL slugs (geo.md).
 - Add Spanish, Portuguese and French to Organization ContactPoint availableLanguage (schema-merge-pdf.md). Those languages are deliberately not ready, so the list stays en/de/it and will follow the ready flag.
+
+---
+
+# Merged priority list for the second brief (30 Nov 2026)
+
+New reports: content-domain-authority-checker.md (content 62), page-de-word-counter.md (content 62, on-page 80).
+The other reports above are from the same day, and nothing has been deployed since, so they still describe the live site.
+
+## Already done on branch seo/phase3-fixes (not deployed yet)
+
+| Brief item | Status |
+|---|---|
+| D. ready flag per language; menu, hreflang, robots and sitemap follow it; English home guide cards hidden on de/it | done |
+| C. NashemanBot: rel="sponsored noopener", below the FAQ, config flag | done, but default is ON: **change to OFF** (this brief) |
+| 4.1 guide → tool links + review list | done (6 links) |
+| 4.2 og:image:alt, twitter:site only with a handle | done (no handle exists) |
+| 4.3 logo alt | done |
+| 4.4 schema | verified; WebApplication↔WebPage @id link added |
+| 4.5 caching, /api no-store, 404, no cookies | done; Cloudflare "Browser Cache TTL" must be set to "Respect Existing Headers" (dashboard) |
+| 4.6 CF-Connecting-IP + mod_remoteip doc | done |
+| 4.7 AdSense min-height, async loading | already correct |
+| 4.8 categories-only menu | skipped (the full list costs about 2 KB gzip) |
+| 5. purge script + deploy step + .env.example | done, not run |
+
+## Confirmed defects still open, in priority order
+
+1. **Trust: "Runs in your browser" badge on server tools** (High). It is hard-coded on every tool page (tool.blade.php line 15), but 4 tools call the server (domain authority, domain age, broken link checker, what is my IP).
+2. **Trust: "we don't store" wording on the authority checker** (High). The server caches each domain's score for 7 days and domain details for 6 hours, and the page doesn't say that domains are sent to OpenPageRank and RDAP/DNS.
+3. **Test note template filler on non-file tools** (Medium). "with sample files we made for the test" appears on the authority checker, which takes no files.
+4. **Priority pages (brief A)** lack worked examples, and DE pages lack the tested section that exists in English. /de/word-counter has 21 unnatural or machine-translated sentences and one mistranslation ("Wortgrenzen" means word boundaries, not word limits). The German template headings ("Was ist das Tool „…“?", "Mehr in Text-Tools") are shared by every DE tool page.
+5. **English left on DE pages** (Medium): the "Zum Ratgeber" guide cards on tool pages, a sentence pointing to an English guide, and two English schema strings.
+6. **Thin pages (brief B)**: by word count only split-pdf is under 300 words (en 270, de 273, it 280). The owner's named pages are dice-roller, coin-flip, spin-the-wheel, random-number-generator, countdown-timer and stopwatch.
+7. **Brands (brief C)**: outside the two named comparison pages, competitor names appear in a third comparison guide (/guides/free-sejda-alternative-editing-pdfs-in-your-browser) and in one About-page FAQ answer ("Many popular PDF services, including iLovePDF and Smallpdf, process files on their servers"). Neither implies a connection. The independence line is missing on the comparison pages.
+8. **Slow mobile LCP (5.5–8.7 s)**: React replaces the server-rendered page. This needs its own measured change.
+
+## Advice that conflicts with the owner's rules or earlier decisions (not applied)
+
+- Block training crawlers, change robots.txt, make noindex languages indexable, rename slugs (geo.md): breaks the rules.
+- Add es/pt/fr to Organization availableLanguage: conflicts with the ready flag.
+- **Conflict to decide:** on 20 Nov the titles and descriptions of 31 pages were restored to their 13 Oct wording, with a hold on further changes until 18 Dec (and the daily SEO routine follows that hold). Several brief-A pages are in that set (for example /de/merge-pdf, /de/word-counter, /de/image-compressor). Brief A asks for new titles, so the owner's new instruction would replace that hold for those pages.
+- **Conflict to decide:** the daily SEO routine (09:00, max one page edit a day) could edit the same priority pages. It should be told to leave brief-A pages alone while this work lands.
