@@ -13,12 +13,119 @@ class Guides
     /** The author page of the guides' writer (the founder), linked from every byline. */
     public const AUTHOR_PATH = '/about/m-alamgir-saeed';
 
+    /** Tool pages that are not a tool name to link from guide text (comparison pages). */
+    private const NOT_AUTO_LINKED = ['sejda-alternative'];
+
+    /** @var array<string, array{guide: array<string, mixed>, links: list<array{0: string, 1: string}>}> */
+    private static array $linked = [];
+
     /** @return Collection<string, array<string, mixed>> */
     public static function all(): Collection
     {
         return collect(config('guides', []))
-            ->map(fn (array $guide, string $slug) => $guide + ['slug' => $slug, 'related' => [], 'faqs' => [], 'sources' => []])
+            ->map(fn (array $guide, string $slug) => self::withToolLinks($guide + ['slug' => $slug, 'related' => [], 'faqs' => [], 'sources' => []]))
             ->sortByDesc('published');
+    }
+
+    /**
+     * Every tool mentioned by name in a guide's body links to its tool page once: the FIRST plain
+     * mention in the section paragraphs and lists (never headings, the intro, the FAQ or the tool's
+     * own "Try the free ..." button) becomes "[Name](/slug)". Tools the guide already links are left
+     * alone. Done at load time, so new guides get their links automatically.
+     *
+     * @return list<array{0: string, 1: string}> [anchor, path] pairs added to this guide
+     */
+    public static function autoLinks(array $guide): array
+    {
+        return self::linkGuide($guide)['links'];
+    }
+
+    private static function withToolLinks(array $guide): array
+    {
+        return self::linkGuide($guide)['guide'];
+    }
+
+    /** @return array{guide: array<string, mixed>, links: list<array{0: string, 1: string}>} */
+    private static function linkGuide(array $guide): array
+    {
+        $key = $guide['slug'].'|'.md5(serialize($guide['sections'] ?? []));
+        if (isset(self::$linked[$key])) {
+            return self::$linked[$key];
+        }
+
+        // Tool names, longest first, so "Edit PDF Text" wins over "Edit PDF".
+        $names = [];
+        foreach (config('tools', []) as $slug => $tool) {
+            if (! in_array($slug, self::NOT_AUTO_LINKED, true) && ! empty($tool['name'])) {
+                $names[$tool['name']] = '/'.$slug;
+            }
+        }
+        uksort($names, fn (string $a, string $b) => strlen($b) <=> strlen($a) ?: strcmp($a, $b));
+
+        // Body texts in reading order, as references so a link can be written back in place.
+        $texts = [];
+        foreach ($guide['sections'] ?? [] as $i => $section) {
+            foreach (array_keys($section['paragraphs'] ?? []) as $j) {
+                $texts[] = ['paragraphs', $i, $j];
+            }
+            foreach (array_keys($section['list'] ?? []) as $j) {
+                $texts[] = ['list', $i, $j];
+            }
+        }
+
+        $body = implode(PHP_EOL, array_map(fn (array $r) => $guide['sections'][$r[1]][$r[0]][$r[2]], $texts));
+        preg_match_all('#\]\((/[a-z0-9/-]*)\)#', $body, $m);
+        $linked = array_flip($m[1]);
+
+        $links = [];
+        foreach ($names as $name => $path) {
+            if (isset($linked[$path])) {
+                continue;
+            }
+            foreach ($texts as [$field, $i, $j]) {
+                $text = $guide['sections'][$i][$field][$j];
+                $pos = self::plainMention($text, $name, array_keys($names));
+                if ($pos !== null) {
+                    $guide['sections'][$i][$field][$j] = substr($text, 0, $pos).'['.$name.']('.$path.')'.substr($text, $pos + strlen($name));
+                    $linked[$path] = true;
+                    $links[] = [$name, $path];
+                    break;
+                }
+            }
+        }
+
+        return self::$linked[$key] = ['guide' => $guide, 'links' => $links];
+    }
+
+    /**
+     * Byte offset of the first mention of $name that is a whole phrase, outside any existing
+     * "[...](...)" link and outside **bold**, and not the start of a longer tool name.
+     *
+     * @param  list<string>  $allNames
+     */
+    private static function plainMention(string $text, string $name, array $allNames): ?int
+    {
+        // Mask existing links and bold spans so nothing inside them can match.
+        $masked = preg_replace_callback('#\[[^\]]*\]\([^)]*\)|\*\*.+?\*\*#', fn (array $x) => str_repeat("\0", strlen($x[0])), $text);
+        $longer = array_values(array_filter($allNames, fn (string $n) => $n !== $name && str_starts_with($n, $name)));
+
+        $offset = 0;
+        while (preg_match('/(?<![A-Za-z0-9])'.preg_quote($name, '/').'(?![A-Za-z0-9])/', $masked, $hit, PREG_OFFSET_CAPTURE, $offset)) {
+            $pos = $hit[0][1];
+            $isLonger = false;
+            foreach ($longer as $n) {
+                if (substr($text, $pos, strlen($n)) === $n) {
+                    $isLonger = true;
+                    break;
+                }
+            }
+            if (! $isLonger) {
+                return $pos;
+            }
+            $offset = $pos + strlen($name);
+        }
+
+        return null;
     }
 
     public static function find(string $slug): ?array
