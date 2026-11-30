@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\ApiNoStore;
+use App\Http\Middleware\CloudflareClientIp;
 use App\Http\Middleware\PageCache;
 use App\Http\Middleware\RedirectIndexPhp;
 use App\Http\Middleware\SecurityHeaders;
@@ -38,8 +40,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [PageCache::class]);
 
         $middleware->alias(['locale' => SetLocale::class]);
-        $middleware->api(append: [SetLocale::class]);
+        $middleware->api(append: [SetLocale::class, ApiNoStore::class]);
 
+        // First: the real visitor IP behind Cloudflare (CF-Connecting-IP), before rate limits read it.
+        $middleware->prepend(CloudflareClientIp::class);
         $middleware->prepend(RedirectIndexPhp::class);
         $middleware->append(SecurityHeaders::class);
     })
