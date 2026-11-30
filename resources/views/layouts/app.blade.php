@@ -87,6 +87,7 @@
     <meta property="og:image" content="{{ $seo->image }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ $seo->title }}">
     <meta property="og:locale" content="{{ \App\Support\Locale::ogLocale() }}">
 
     {{-- Twitter / X --}}
@@ -94,6 +95,7 @@
     <meta name="twitter:title" content="{{ $seo->title }}">
     <meta name="twitter:description" content="{{ $seo->description }}">
     <meta name="twitter:image" content="{{ $seo->image }}">
+    <meta name="twitter:image:alt" content="{{ $seo->title }}">
     @if (config('site.twitter_handle'))
         <meta name="twitter:site" content="{{ '@'.ltrim(config('site.twitter_handle'), '@') }}">
     @endif

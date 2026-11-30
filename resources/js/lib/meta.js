@@ -51,6 +51,9 @@ export function applyMeta({ title, description, path, noindex = false, englishOn
         document.title = title;
         setMeta('meta[property="og:title"]', 'content', title);
         setMeta('meta[name="twitter:title"]', 'content', title);
+        // The share image is a branded card for the page, so its alt text is the page title.
+        setMeta('meta[property="og:image:alt"]', 'content', title);
+        setMeta('meta[name="twitter:image:alt"]', 'content', title);
     }
     if (description) {
         setMeta('meta[name="description"]', 'content', description);
