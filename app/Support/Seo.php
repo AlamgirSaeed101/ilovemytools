@@ -180,8 +180,10 @@ class Seo
         $this->schemas[] = [
             '@context' => 'https://schema.org',
             '@type' => 'WebApplication',
+            '@id' => $this->canonical.'#app',
             'name' => $tool['name'],
             'url' => $this->canonical,
+            'mainEntityOfPage' => ['@id' => $this->canonical.'#webpage'],
             'description' => $tool['description'],
             'applicationCategory' => $tool['category'] === 'developer-tools' ? 'DeveloperApplication' : 'UtilitiesApplication',
             'operatingSystem' => 'Any',
@@ -207,9 +209,11 @@ class Seo
         $this->schemas[] = array_filter([
             '@context' => 'https://schema.org',
             '@type' => 'WebPage',
+            '@id' => $this->canonical.'#webpage',
             'name' => $this->title,
             'url' => $this->canonical,
             'description' => $tool['description'],
+            'mainEntity' => ['@id' => $this->canonical.'#app'],
             'inLanguage' => Locale::hreflang(Locale::current()),
             'dateModified' => $tool['updated'] ?? null,
             'isPartOf' => ['@id' => self::absoluteUrl('/').'#website'],
