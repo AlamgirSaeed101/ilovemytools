@@ -1,18 +1,18 @@
 # Mobile Lighthouse scores (live site)
 
-Measured 2026-11-28 17:24 UTC from GitHub Actions (cloud runner), median of 3 runs per page, mobile emulation with simulated throttling (same method as PageSpeed Insights).
+Measured 2026-11-30 17:24 UTC from GitHub Actions (cloud runner), median of 3 runs per page, mobile emulation with simulated throttling (same method as PageSpeed Insights).
 Target: performance 90+ on every page.
 
 | Page | Perf | A11y | Best practices | SEO | FCP | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| / | **64** | 100 | 100 | 100 | 2.7 s | 5.5 s | 518 ms | 0.000 |
-| /edit-pdf | **68** | 100 | 100 | 100 | 4.5 s | 5.6 s | 168 ms | 0.000 |
-| /word-counter | **75** | 100 | 100 | 100 | 1.9 s | 4.6 s | 189 ms | 0.000 |
-| /merge-pdf | **72** | 100 | 100 | 100 | 2.0 s | 6.3 s | 213 ms | 0.000 |
-| /image-compressor | **72** | 100 | 100 | 100 | 3.6 s | 4.5 s | 197 ms | 0.000 |
-| /qr-code-generator | **66** | 100 | 100 | 100 | 2.7 s | 8.7 s | 232 ms | 0.000 |
-| /category/pdf-tools | **92** | 96 | 100 | 100 | 2.0 s | 2.0 s | 271 ms | 0.000 |
-| /guides | **69** | 100 | 93 | 100 | 2.0 s | 8.6 s | 241 ms | 0.000 |
-| /about | **95** | 100 | 100 | 100 | 1.9 s | 1.9 s | 191 ms | 0.000 |
-| /es/edit-pdf | **61** | 100 | 100 | 69 | 3.6 s | 8.7 s | 194 ms | 0.000 |
-| /de/word-counter | **73** | 100 | 100 | 100 | 3.6 s | 4.5 s | 159 ms | 0.000 |
+| / | **80** | 100 | 100 | 100 | 2.9 s | 3.0 s | 53 ms | 0.000 |
+| /edit-pdf | **69** | 100 | 100 | 100 | 2.0 s | 8.3 s | 19 ms | 0.000 |
+| /word-counter | **77** | 100 | 100 | 100 | 1.3 s | 6.2 s | 32 ms | 0.000 |
+| /merge-pdf | **100** | 100 | 100 | 100 | 1.3 s | 1.3 s | 18 ms | 0.000 |
+| /image-compressor | **90** | 100 | 100 | 100 | 2.0 s | 2.9 s | 25 ms | 0.000 |
+| /qr-code-generator | **84** | 100 | 100 | 100 | 3.1 s | 3.2 s | 10 ms | 0.000 |
+| /category/pdf-tools | **85** | 96 | 100 | 100 | 3.1 s | 3.2 s | 19 ms | 0.000 |
+| /guides | **77** | 100 | 100 | 100 | 1.3 s | 6.5 s | 8 ms | 0.017 |
+| /about | **100** | 100 | 100 | 100 | 1.3 s | 1.3 s | 16 ms | 0.000 |
+| /es/edit-pdf | **73** | 100 | 100 | 69 | 2.3 s | 6.3 s | 21 ms | 0.000 |
+| /de/word-counter | **99** | 100 | 100 | 100 | 1.5 s | 1.5 s | 41 ms | 0.000 |
