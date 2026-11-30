@@ -84,6 +84,13 @@
     ]
   },
   {
+    "key": "(opens in a new tab)",
+    "files": [
+      "resources/js/components/FeaturedBanner.jsx",
+      "resources/views/partials/featured-banner.blade.php"
+    ]
+  },
+  {
     "key": "{\"paste\": \"your JSON here\"}",
     "files": [
       "resources/js/tools/JsonFormatter.jsx"
@@ -2391,6 +2398,13 @@
     ]
   },
   {
+    "key": "Discover {name}",
+    "files": [
+      "resources/js/components/FeaturedBanner.jsx",
+      "resources/views/partials/featured-banner.blade.php"
+    ]
+  },
+  {
     "key": "DNS and email",
     "files": [
       "resources/js/components/DomainDetails.jsx"
@@ -3308,6 +3322,13 @@
     ]
   },
   {
+    "key": "Explore {name} on its official website.",
+    "files": [
+      "resources/js/components/FeaturedBanner.jsx",
+      "resources/views/partials/featured-banner.blade.php"
+    ]
+  },
+  {
     "key": "Explore Tools",
     "files": [
       "resources/js/pages/Home.jsx"
@@ -3362,6 +3383,13 @@
     "key": "Fastest",
     "files": [
       "resources/js/tools/Stopwatch.jsx"
+    ]
+  },
+  {
+    "key": "FEATURED WEBSITE",
+    "files": [
+      "resources/js/components/FeaturedBanner.jsx",
+      "resources/views/partials/featured-banner.blade.php"
     ]
   },
   {
@@ -8593,6 +8621,13 @@
     "files": [
       "resources/js/components/Layout.jsx",
       "resources/js/pages/Home.jsx"
+    ]
+  },
+  {
+    "key": "Visit {name}",
+    "files": [
+      "resources/js/components/FeaturedBanner.jsx",
+      "resources/views/partials/featured-banner.blade.php"
     ]
   },
   {
