@@ -1,5 +1,26 @@
 # Growth log (newest first)
 
+## 2026-12-01 (SEO and growth)
+
+**Search health (Google, Search Console via OpenSEO; Bing Webmaster not connected, Bing metrics blank)**
+- Latest complete 7 days 22-28 Nov (last date with data): 8 impressions, 0 clicks. Previous 7 (15-21 Nov): 10 impressions, 1 click. 28 days 1-28 Nov: 34 impressions, 1 click. Visibility is still about zero: confirmed. Previous-28 not compared (too few events).
+- /avif-to-webp and /domain-authority-checker: both still "Crawled - currently not indexed"; last crawls 7 Oct and 18 Oct (no new crawl), canonical correct, robots allowed (confirmed via inspect_urls). Live fetch: HTTP 200, real page (~13.8k words, not the anti-bot page). Both are listed in the public sitemap (259 URLs) (confirmed).
+- Windsor-ai now lists GA4 and Search Console again (1 account each); GA4 reads not attempted today.
+
+**Best opportunities:** none qualify (0-5 impressions a day, nothing repeated at positions 4-20). Semrush not used. Trend unverified.
+
+**Website action:** no change today. Not-indexed status comes from no re-crawl since October, not a page gap; 31 titles are frozen until 18 Dec.
+
+**Retention:** no funnel analysis today; measurement gap remains (no confirmed start/finish/download events for organic traffic). No active experiment.
+
+**Next review:** 4 Dec. Act on a new crawl date from inspect_urls, or if GA4 funnel data can be pulled.
+
+### Keyword log
+Nothing qualifying today.
+
+### Change log
+No changes.
+
 ## 2026-11-28 (SEO and growth)
 
 **Search health (Google, Search Console via OpenSEO; Bing Webmaster not connected, Bing metrics blank)**
