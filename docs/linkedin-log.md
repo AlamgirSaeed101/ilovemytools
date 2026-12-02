@@ -73,3 +73,5 @@ Tools already announced on LinkedIn (one per line: date and slug). The daily rou
 2026-11-27 base64-encoder-decoder company
 2026-12-01 what-is-my-ip personal
 2026-12-01 what-is-my-ip company
+2026-12-02 dice-roller personal
+2026-12-02 dice-roller company
