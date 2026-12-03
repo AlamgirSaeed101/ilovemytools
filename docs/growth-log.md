@@ -1,5 +1,26 @@
 # Growth log (newest first)
 
+## 2026-12-03 (SEO and growth)
+
+**Search health (Google, Search Console via OpenSEO; Bing Webmaster not connected, Bing metrics blank)**
+- Latest complete 7 days 26 Nov-2 Dec: 12 impressions, 0 clicks. Previous 7 (19-25 Nov): 9 impressions, 1 click. Visibility is still about zero: confirmed.
+- /avif-to-webp and /domain-authority-checker: still "Crawled - currently not indexed"; last crawls 7 Oct and 18 Oct (no new crawl), canonical correct, robots allowed (confirmed). Live fetch of /avif-to-webp: HTTP 200, real page (~13.8k words).
+- Public sitemap fetch returned the "One moment, please..." anti-bot page today, so inclusion was not re-checked (needs live inspection; it was confirmed in the sitemap on 2 Dec).
+
+**Best opportunities:** none qualify (0-4 impressions a day). Trend unverified.
+
+**Website action:** no change today. No new crawl; 31 titles frozen until 18 Dec.
+
+**Retention:** no new GA4 data pulled; 2 Dec showed 1 user only. No experiment. Inconclusive.
+
+**Next review:** 4 Dec. Act on a new crawl date from inspect_urls.
+
+### Keyword log
+Nothing qualifying today.
+
+### Change log
+No changes.
+
 ## 2026-12-02 (SEO and growth)
 
 **Search health (Google, Search Console via OpenSEO; Bing Webmaster not connected, Bing metrics blank)**
