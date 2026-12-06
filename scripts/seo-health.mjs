@@ -131,22 +131,13 @@ const internal = new Set();
 const external = new Map(); // url -> first page that links to it
 const slow = [];
 
-const recheck = [];
-await pool(pages, async (url) => {
-    const t = Date.now();
-    let res = await request(url);
-    const ms = Date.now() - t;
-    if (res.status >= 500 || res.status === 0 || res.status === 403 || res.status === 429 || (res.status >= 300 && res.status < 400)) {
-        // A deploy clears the app caches for a moment, and the Sucuri firewall briefly
-        // rate-limits a fast crawl (403/429/redirect-to-challenge); try again later before calling it broken.
-        recheck.push(url);
-        return;
-    }
-    if (res.status !== 200) {
-        issues.push({ type: 'sitemap-not-200', url, detail: `${res.status} ${res.error || ''}`.trim() });
-        return;
-    }
-    if (ms > 3000) slow.push({ url, ms });
+// The GoDaddy/Cloudflare anti-bot firewall sometimes answers a fast crawl with an HTTP 200
+// "Please wait while your request is being verified..." page instead of the real one (see
+// .github/workflows/crawler-check.yml). That page has no title/description/canonical/H1
+// of its own, which would otherwise look like a real SEO defect on every field at once.
+const isChallenge = (body) => /Please wait while your request is being verified|>\s*One moment, please/i.test(body);
+
+function harvestPage(url, res) {
     const { hreflangs, links } = checkPage(url, res.body, issues);
     for (const h of hreflangs) if (!inSitemap.has(h.href)) issues.push({ type: 'hreflang-not-in-sitemap', url, detail: `${h.lang} -> ${h.href}` });
     for (const l of links) {
@@ -157,16 +148,38 @@ await pool(pages, async (url) => {
             if (!inSitemap.has(abs.split('?')[0])) internal.add(abs);
         } else if (!external.has(abs)) external.set(abs, url);
     }
+}
+
+const recheck = [];
+await pool(pages, async (url) => {
+    const t = Date.now();
+    let res = await request(url);
+    const ms = Date.now() - t;
+    if (res.status >= 500 || res.status === 0 || res.status === 403 || res.status === 429 || (res.status >= 300 && res.status < 400) || (res.status === 200 && isChallenge(res.body))) {
+        // A deploy clears the app caches for a moment, and the Sucuri firewall briefly
+        // rate-limits a fast crawl (403/429/redirect-to-challenge/200-challenge-page); try again later before calling it broken.
+        recheck.push(url);
+        return;
+    }
+    if (res.status !== 200) {
+        issues.push({ type: 'sitemap-not-200', url, detail: `${res.status} ${res.error || ''}`.trim() });
+        return;
+    }
+    if (ms > 3000) slow.push({ url, ms });
+    harvestPage(url, res);
 });
 
 if (recheck.length) {
     await new Promise((r) => setTimeout(r, 90000));
     await pool(recheck, async (url) => {
         const res = await request(url);
-        if (res.status !== 200) {
+        if (res.status === 200 && !isChallenge(res.body)) {
+            harvestPage(url, res);
+            issues.push({ type: 'server-error-transient', url, detail: 'returned a block/challenge page, then the real page after 90s' });
+        } else if (res.status !== 200) {
             issues.push({ type: res.status >= 300 && res.status < 400 ? 'sitemap-redirect' : 'sitemap-not-200', url, detail: `${res.status} ${res.headers.location || res.error || ''} (twice, 90s apart)`.trim() });
         } else {
-            issues.push({ type: 'server-error-transient', url, detail: 'returned non-200, then 200 after 90s' });
+            issues.push({ type: 'server-error-transient', url, detail: 'challenge/anti-bot page served twice, 90s apart' });
         }
     });
 }
