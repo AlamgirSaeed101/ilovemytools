@@ -79,3 +79,5 @@ Tools already announced on LinkedIn (one per line: date and slug). The daily rou
 2026-12-03 edit-pdf company
 2026-12-04 coin-flip personal
 2026-12-04 coin-flip company
+2026-12-07 fill-pdf personal
+2026-12-07 fill-pdf company
