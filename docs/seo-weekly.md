@@ -2,6 +2,60 @@
 
 **The 4-week page freeze has ended: the owner should decide whether to resume page edits (rule 14).**
 
+## Week ending 2026-12-06
+
+**Search Console still unreachable (7th straight week), but GA4 is back.** The Windsor.ai blocker has changed shape: `get_connectors` now shows only one connected account — `googleanalytics4` (`517324997`) — and `searchconsole` has no account selected at all (`get_data` error: "No searchconsole accounts are configured"). `get_connector_connect_info` confirms why: the Free plan allows 1 connected account total (`plan_limit: accounts, limit 1, current 1`), and that single slot is now held by GA4, not Search Console. So someone (not this routine) switched which account occupies the one free slot since last week's "2 accounts, 1 allowed" error. Net effect is unchanged for the purpose of this report: **no Search Console data again — no impressions, clicks, queries, pages or position for the 7th week running**, so this week cannot be flagged RECOVERY STARTED or DROP (that flag needs Search Console impressions). No numbers were estimated or carried forward.
+
+GA4, however, did return real data this week — the first real GA4 pull in this report in a long while:
+
+### GA4 (last 7 days, 30 Nov–6 Dec 2026)
+
+| Date | Sessions | Engaged sessions | Engagement rate |
+|---|---|---|---|
+| 2026-11-30 | 24 | 2 | 8.33% |
+| 2026-12-01 | 19 | 3 | 15.79% |
+| 2026-12-02 | 12 | 3 | 25.00% |
+| 2026-12-03 | 9 | 1 | 11.11% |
+| 2026-12-04 | 12 | 3 | 25.00% |
+| 2026-12-05 | 1 | 1 | 100.00% |
+| 2026-12-06 | 115 | 3 | 2.61% |
+| **Total** | **192** | **16** | **8.33%** |
+
+The 2026-12-06 spike (115 of the week's 192 sessions, but only 3 engaged — 2.6% engagement vs. 8–25% on every other day) looks anomalous rather than a sign of real growth; see recommendation 3 below.
+
+### Top 10 landing pages by sessions (last 7 days, GA4)
+
+| Landing page | Sessions | Engaged sessions |
+|---|---|---|
+| / (home) | 28 | 8 |
+| /edit-pdf | 4 | 1 |
+| /merge-pdf | 4 | 2 |
+| /zh (Chinese home) | 4 | 1 |
+| /about/m-alamgir-saeed | 3 | 0 |
+| /coin-flip | 3 | 1 |
+| /html-to-pdf | 3 | 0 |
+| /dice-roller | 2 | 0 |
+| /fr/add-text-to-pdf | 2 | 0 |
+| /guides/how-to-fix-invalid-json | 2 | 0 |
+
+(/it/webp-to-png, /redact-pdf, /what-is-my-ip and /zh/image-resizer also had 2 sessions each, tied with the bottom of this list; 144 distinct landing pages registered at least 1 session this week, almost all at 1.)
+
+No Search Console top pages or top queries this week (data unavailable). See the 2026-10-24 report below for the last real Search Console numbers and the 8-week trend table.
+
+### Findings
+
+1. Search Console has now been unreachable for 7 straight weeks (since 24 Oct); the cause moved from "2 accounts, Free plan allows 1" to "Search Console has no account selected — GA4 now holds the one free slot," but the practical result (no Search Console data) hasn't changed.
+2. GA4 reads are working again for the first time in this report's recent history: 192 sessions and 16 engaged sessions over the last 7 days.
+3. One day (2026-12-06) accounts for 60% of the week's sessions (115 of 192) but only 2.6% engagement, far below every other day (8–25%) — this needs checking as possible bot/crawler traffic before it's read as real visitor growth.
+4. Top landing pages this week are led by the homepage and the PDF tools (/edit-pdf, /merge-pdf, /html-to-pdf), consistent with the site's pre-outage traffic pattern.
+5. The page freeze ended 17 days ago (20 Nov) and the owner still has no Search Console signal — impressions, clicks or position — to judge whether the Google re-evaluation has turned around.
+
+### Recommended actions (owner decision only — no page edits made)
+
+1. **Pick one connector for the Free plan's single account slot and stick with it, or upgrade** at https://onboard.windsor.ai/app/pricing — right now GA4 occupies the slot and Search Console has none; swapping back loses GA4 again. Upgrading to Basic is the only way to see both every week.
+2. Before trusting the 2026-12-06 session spike as growth, check GA4 traffic-source/referrer breakdown for that day to rule out bot or crawler traffic — this is a diagnostic check, not a content change, so it doesn't conflict with the freeze.
+3. Decide whether to resume page edits (rule 14) only once real Search Console data confirms the re-evaluation has turned around — 7 weeks past the freeze's end with no real impressions data makes this harder to judge, not easier.
+
 ## Week ending 2026-12-02
 
 **No data for a sixth straight week (and a sixth real week of SEO blindness since the last real pull on 24 Oct) — Windsor.ai connector reads are still paused.** All five pulls (Search Console: 56-day trend, 7-day pages, 7-day queries; GA4: sessions/engagement, landing pages) returned the identical error seen every week since 1 Nov: "reads are paused because you have 2 accounts connected (googleanalytics4: 1, searchconsole: 1) and your Free plan includes 1 account." `get_current_user` confirms the plan is still `FREE` (`is_paid: false`). `get_connectors` again shows only the two needed accounts — `googleanalytics4` account `517324997` and `searchconsole` account `sc-domain:ilovemytools.store` — no stray third account to blame. No numbers were estimated or carried forward. The page freeze ended 20 Nov with the owner still unable to see, via any real data, whether the Google re-evaluation has turned around. There is also a one-week gap in this log: no "Week ending 2026-11-29" entry was produced, so this run appears to have been missed or delayed. See the 2026-10-24 report below for the last real data.
