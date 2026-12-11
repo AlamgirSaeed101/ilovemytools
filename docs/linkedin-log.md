@@ -85,3 +85,5 @@ Tools already announced on LinkedIn (one per line: date and slug). The daily rou
 2026-12-08 spin-the-wheel company
 2026-12-09 random-number-generator personal
 2026-12-09 random-number-generator company
+2026-12-11 stopwatch personal
+2026-12-11 stopwatch company
