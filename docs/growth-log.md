@@ -1,5 +1,25 @@
 # Growth log (newest first)
 
+## 2026-12-11 (SEO and growth)
+
+**Search health (Google, Search Console via OpenSEO; Bing Webmaster not connected, Bing metrics blank)**
+- Last date with data 9 Dec (10 Dec shows 0, probably lag). 3-9 Dec: 7 impressions, 0 clicks. Previous 7 (26 Nov-2 Dec): 12 impressions, 0 clicks. 13 Nov-9 Dec: 37 impressions, 1 click (20 Nov). Visibility is still about zero: confirmed. Previous-28 not compared (too few events).
+- /avif-to-webp and /domain-authority-checker: still "Crawled - currently not indexed"; last crawls 7 Oct and 18 Oct (no new crawl), canonical correct, robots allowed (confirmed via inspect_urls).
+
+**Best opportunities:** none qualify (0-4 impressions a day, nothing repeated at positions 4-20). Trend unverified.
+
+**Website action:** no change today. No new crawl; 31 titles frozen until 18 Dec.
+
+**Retention:** no new GA4 pull; earlier data showed 1 user only. No experiment. Inconclusive.
+
+**Next review:** 12 Dec. Act on a new crawl date from inspect_urls.
+
+### Keyword log
+Nothing qualifying today.
+
+### Change log
+No changes.
+
 ## 2026-12-10 (SEO and growth)
 
 **Search health (Google, Search Console via OpenSEO; Bing Webmaster not connected, Bing metrics blank)**
