@@ -2,6 +2,58 @@
 
 **The 4-week page freeze has ended: the owner should decide whether to resume page edits (rule 14).**
 
+## Week ending 2026-12-13
+
+**Search Console unreachable for an 8th straight week; GA4 is working.** `get_connectors` shows only one connected account — `googleanalytics4` (`517324997`) — and a direct `searchconsole` pull returns: "No searchconsole accounts are configured for mas032746gmailcom." This is the same Windsor.ai Free-plan single-account-slot blocker reported every week since 1 Nov: the one slot the Free plan allows is currently held by GA4, not Search Console. **No Search Console data again this week — no impressions, clicks, queries, pages or position — so this week cannot be flagged RECOVERY STARTED or DROP** (that flag needs Search Console impressions). No numbers were estimated or carried forward.
+
+### GA4 (last 7 days, 7–13 Dec 2026)
+
+| Date | Sessions | Engaged sessions | Engagement rate |
+|---|---|---|---|
+| 2026-12-07 | 105 | 2 | 1.90% |
+| 2026-12-08 | 33 | 2 | 6.06% |
+| 2026-12-09 | 12 | 1 | 8.33% |
+| 2026-12-10 | 10 | 1 | 10.00% |
+| 2026-12-11 | 8 | 1 | 12.50% |
+| 2026-12-12 | 4 | 1 | 25.00% |
+| 2026-12-13 | 2 | 0 | 0.00% |
+| **Total** | **174** | **8** | **4.60%** |
+
+Sessions decay sharply from a first-day spike (105 on 2026-12-07) down to 2 by the end of the week, mirroring last week's report, which showed the same shape ending in a spike (115 sessions, 2.61% engaged) on 2026-12-06 — the calendar day immediately before this week's own spike day. Two adjacent-date, large, low-engagement spikes in a row look more like a recurring non-human traffic source than organic growth; see finding 3 and recommendation 2 below.
+
+### Top 10 landing pages by sessions (last 7 days, GA4)
+
+| Landing page | Sessions | Engaged sessions |
+|---|---|---|
+| / (home) | 10 | 2 |
+| /zh (Chinese home) | 5 | 0 |
+| /zh/about | 5 | 0 |
+| /zh/category/calculators | 4 | 0 |
+| /zh/category/image-tools | 4 | 0 |
+| /dice-roller | 2 | 0 |
+| /fr/countdown-timer | 2 | 0 |
+| /pt/contact | 2 | 0 |
+| /random-number-generator | 2 | 1 |
+| /stopwatch | 2 | 1 |
+
+(/zh/category/developer-tools and /zh/category/pdf-tools also had 2 sessions each, tied with the bottom of this list; 144 distinct landing pages registered at least 1 session this week, almost all at 1.)
+
+No Search Console top pages or top queries this week (data unavailable). See the 2026-10-24 report below for the last real Search Console numbers and the 8-week trend table.
+
+### Findings
+
+1. Search Console has now been unreachable for 8 straight weeks (since 1 Nov); the cause is unchanged from last week — GA4 occupies the Windsor.ai Free plan's one allowed account slot, leaving Search Console with none.
+2. GA4 sessions this week: 174 total, 8 engaged (4.6% overall engagement rate), concentrated almost entirely in the first two days.
+3. The oversized, low-engagement single-day spike appears on immediately adjacent calendar dates two weeks running (2026-12-06: 115 sessions / 2.61% engaged; 2026-12-07: 105 sessions / 1.90% engaged) — this pattern (one huge low-engagement day, then rapid decay) looks more like a recurring bot or crawler source than real visitor growth.
+4. Landing-page sessions this week are unusually concentrated on Chinese-language (`/zh`) pages — home, about and two category pages made up 18 of the week's 174 sessions, with 0 engaged sessions on three of the four — again consistent with non-human traffic rather than organic interest, and there's no Search Console data to check whether it corresponds to real impressions.
+5. The page freeze ended 24 days ago (20 Nov) and the owner still has zero Search Console signal — impressions, clicks or position — to judge whether the Google re-evaluation has turned around.
+
+### Recommended actions (owner decision only — no page edits made)
+
+1. **Fix the Windsor.ai account-slot conflict** at https://onboard.windsor.ai/app/pricing — swap which connector holds the Free plan's one slot, or upgrade to Basic to keep both. This is now the single biggest gap in tracking the freeze's outcome, 8 weeks running.
+2. Check GA4's traffic-source/referrer breakdown for 2026-12-06 and 2026-12-07 specifically to confirm or rule out bot/crawler traffic before treating either day's session count as real growth — a diagnostic check, not a content change, so it doesn't conflict with the freeze.
+3. Keep the rule-14 decision (resume page edits) on hold until real Search Console data arrives — deciding blind, 24 days past the freeze's end with no impressions signal, risks repeating the "constant edits" pattern that triggered the original re-evaluation.
+
 ## Week ending 2026-12-06
 
 **Search Console still unreachable (7th straight week), but GA4 is back.** The Windsor.ai blocker has changed shape: `get_connectors` now shows only one connected account — `googleanalytics4` (`517324997`) — and `searchconsole` has no account selected at all (`get_data` error: "No searchconsole accounts are configured"). `get_connector_connect_info` confirms why: the Free plan allows 1 connected account total (`plan_limit: accounts, limit 1, current 1`), and that single slot is now held by GA4, not Search Console. So someone (not this routine) switched which account occupies the one free slot since last week's "2 accounts, 1 allowed" error. Net effect is unchanged for the purpose of this report: **no Search Console data again — no impressions, clicks, queries, pages or position for the 7th week running**, so this week cannot be flagged RECOVERY STARTED or DROP (that flag needs Search Console impressions). No numbers were estimated or carried forward.
