@@ -2042,7 +2042,7 @@ test.describe('Background remover', () => {
 test.describe('Broken link checker', () => {
     test('refuses private addresses (real server, no outside network)', async ({ page }) => {
         await openTool(page, 'broken-link-checker');
-        await expect(page.getByText('This tool asks our server to fetch the address you enter.')).toBeVisible();
+        await expect(page.getByText('This tool asks our server to look up the address you enter.')).toBeVisible();
         await page.getByLabel('Page address (URL)').fill('http://127.0.0.1/admin');
         await page.getByRole('button', { name: 'Check links' }).click();
         await expect(page.getByRole('alert')).toContainText('This address can’t be checked');
