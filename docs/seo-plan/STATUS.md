@@ -70,13 +70,13 @@ Earlier (30 Oct, judge about 27 Nov): /domain-authority-checker title, /de/word-
 
 ## Outreach sent 4 Nov (owner said "send them")
 Claude can only send batches the owner approves. Sent from hello@ on 4 Nov, 30 emails (the daily limit), all
-confirmed in Sent Items: Techjockey, comparetools.io, library@auarts.ca, info@imghippo.com, the decline to
+confirmed in Sent Items: Techjockey, comparetools.io, [address kept privately], [address kept privately], the decline to
 Lilach Bullock, and 25 pitches from docs/outreach/prospects.md. If Imghippo says yes, the article must be
 re-run on real photographs, as the pitch promises.
-- Bounced, dead addresses, marked skip: redaction@droitbelge.be, mhall@tcea.org, cdrcac@uvic.ca. These were
+- Bounced, dead addresses, marked skip: [address kept privately], [address kept privately], [address kept privately]. These were
   address failures, not spam blocks; the uvic bounce shows SPF, DKIM and DMARC passing.
-- Approved, still to send (over the daily limit): andrei@updivision.com, marketing@botkeeper.com,
-  wedodigitaleditor@gmail.com, jose.a@empowerly.com. Botkeeper's second idea says "covering up" account numbers;
+- Approved, still to send (over the daily limit): [address kept privately], [address kept privately],
+  [address kept privately], [address kept privately]. Botkeeper's second idea says "covering up" account numbers;
   change it to proper redaction first.
 - Not approved, stay `new`: the 9 pitches written 3 and 4 Nov.
 

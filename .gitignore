@@ -35,3 +35,8 @@ playwright.local.config.js
 
 # Full report from scripts/seo-health.mjs
 /storage/seo-health.json
+
+# Private outreach data: this repo is public, never commit it
+/docs/outreach/
+/docs/backlinks.md
+/docs/backlinks-queue.md

@@ -12,7 +12,7 @@
 
 **Retention:** no new GA4 pull; no experiment. Inconclusive.
 
-**Next review:** 18 Dec (title freeze ends; recheck inspect_urls for a new crawl date first).
+**Next review:** when Google's December core update ends. The title freeze now runs until two weeks after that, not 18 Dec (ROUTINE.md rule 14).
 
 ### Keyword log
 Nothing qualifying today.

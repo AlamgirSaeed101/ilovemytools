@@ -1,6 +1,8 @@
 # Weekly SEO report
 
-**The 4-week page freeze has ended: the owner should decide whether to resume page edits (rule 14).**
+**The page freeze is extended until two weeks after Google's December 2026 core update ends (rule 14).**
+
+**Correction, 16 Dec 2026:** Search Console was not unreachable. Only the Windsor.ai connection was; OpenSEO reads it. 8-14 Dec: 5 impressions, 0 clicks. Impressions fell from 145 on 16 Oct to 0 on 18 Oct and have stayed at 0-5 a day. Of 40 URLs inspected on 16 Dec, 1 (the home page) is indexed.
 
 ## Week ending 2026-12-13
 
