@@ -78,6 +78,21 @@ class PagesTest extends TestCase
             ->assertSee('aboutads.info', false);
     }
 
+    /** The policy and llms.txt must both name every tool that sends something to the server. */
+    public function test_privacy_policy_and_llms_txt_name_every_lookup_tool(): void
+    {
+        $lookups = collect(config('tools'))->filter(fn (array $tool) => ! empty($tool['server']))->pluck('name')->push('What Is My IP');
+        $policy = $this->get('/privacy-policy')->assertOk()->assertDontSee('only exception')->getContent();
+        $llms = $this->get('/llms.txt')->assertOk()->getContent();
+
+        $this->assertStringContainsString('Four lookup tools', $policy);
+        $this->assertCount(4, $lookups, 'Update the number of lookup tools in the privacy policy.');
+        foreach ($lookups as $name) {
+            $this->assertStringContainsString($name, $policy);
+            $this->assertStringContainsString($name, $llms);
+        }
+    }
+
     public function test_unknown_pages_return_404_with_noindex(): void
     {
         $this->get('/this-tool-does-not-exist')

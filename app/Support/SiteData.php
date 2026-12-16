@@ -23,6 +23,9 @@ class SiteData
     /** Date shown as "Last updated" on the privacy policy and terms. */
     public const LEGAL_UPDATED = '2026-11-27';
 
+    /** The privacy policy has its own date, so editing it doesn't re-date the terms. */
+    public const PRIVACY_UPDATED = '2026-12-16';
+
     public function __construct(private ToolRegistry $registry)
     {
     }
@@ -118,6 +121,7 @@ class SiteData
             'contactEmail' => (string) config('site.contact_email'),
             'url' => Seo::absoluteUrl('/'),
             'legalUpdated' => self::LEGAL_UPDATED,
+            'privacyUpdated' => self::PRIVACY_UPDATED,
             'homeFaqs' => HomeFaq::all(),
             'guides' => Guides::all()->map(fn (array $g) => Guides::summary($g))->values()->all(),
             'founded' => (string) config('site.founded'),

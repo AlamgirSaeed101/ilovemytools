@@ -223,7 +223,7 @@ export default function ToolPage() {
                         {tool.slug === 'what-is-my-ip'
                             ? t('This tool asks our server which IP address your request came from and shows it to you. We don’t store it.')
                             : tool.server
-                            ? t('This tool asks our server to fetch the address you enter. We don’t store the address or the results.')
+                            ? t('This tool asks our server to look up the address you enter. We keep no record of who looked it up.')
                             : t('Private: this tool runs in your browser. Your data is never uploaded.')}
                     </p>
 

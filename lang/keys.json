@@ -3645,6 +3645,12 @@
     ]
   },
   {
+    "key": "Four lookup tools need our server. Broken Link Checker, Bulk Domain Authority Checker and Domain Age Checker send it the web address or domain you enter. “What Is My IP” shows you the IP address your browser used to reach our server; we display it back to you and do not store it in a database.",
+    "files": [
+      "resources/js/pages/InfoPages.jsx"
+    ]
+  },
+  {
     "key": "Free",
     "files": [
       "resources/js/pages/Home.jsx",
@@ -7810,12 +7816,6 @@
     ]
   },
   {
-    "key": "The only exception is the “What Is My IP” tool, which shows you the IP address your browser used to reach our server. We display it back to you and do not store it in a database.",
-    "files": [
-      "resources/js/pages/InfoPages.jsx"
-    ]
-  },
-  {
     "key": "The page answered with error {status}, so its links could not be read.",
     "files": [
       "resources/js/tools/BrokenLinkChecker.jsx"
@@ -8095,7 +8095,7 @@
     ]
   },
   {
-    "key": "This tool asks our server to fetch the address you enter. We don’t store the address or the results.",
+    "key": "This tool asks our server to look up the address you enter. We keep no record of who looked it up.",
     "files": [
       "resources/js/pages/ToolPage.jsx",
       "resources/views/pages/tool.blade.php"
@@ -8178,6 +8178,12 @@
     "key": "to",
     "files": [
       "resources/js/tools/PercentageCalculator.jsx"
+    ]
+  },
+  {
+    "key": "To answer, our server contacts the website you are checking or public lookup services, such as domain registries and OpenPageRank. They receive the address or domain, not your IP address. We keep no record of who looked up what. Results for a domain stay in a temporary cache for up to 7 days, so that repeat lookups are faster.",
+    "files": [
+      "resources/js/pages/InfoPages.jsx"
     ]
   },
   {

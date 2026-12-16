@@ -6,13 +6,14 @@
         <article class="prose page-article">
             @if (\App\Support\Locale::current() === \App\Support\Locale::default())
             <h1>Privacy Policy</h1>
-            <p class="muted">Last updated: {{ \Carbon\Carbon::parse(\App\Support\SiteData::LEGAL_UPDATED)->format('j F Y') }}</p>
+            <p class="muted">Last updated: {{ \Carbon\Carbon::parse(\App\Support\SiteData::PRIVACY_UPDATED)->format('j F Y') }}</p>
 
             <p>This Privacy Policy explains how {{ config('site.name') }} ("we", "us") handles information when you use {{ url('/') }} (the "Site"). Please also read the section about advertising cookies below.</p>
 
             <h2>1. Files and text you use in our tools</h2>
             <p>Our tools (for example the PDF, image and text tools) run entirely inside your web browser. The files, images and text you process are <strong>not uploaded to our servers</strong>, are not stored by us and are not visible to us. When you close the page, the data is gone.</p>
-            <p>The only exception is the "What Is My IP" tool, which shows you the IP address your browser used to reach our server. We display it back to you and do not store it in a database.</p>
+            <p>Four lookup tools need our server. Broken Link Checker, Bulk Domain Authority Checker and Domain Age Checker send it the web address or domain you enter. “What Is My IP” shows you the IP address your browser used to reach our server; we display it back to you and do not store it in a database.</p>
+            <p>To answer, our server contacts the website you are checking or public lookup services, such as domain registries and OpenPageRank. They receive the address or domain, not your IP address. We keep no record of who looked up what. Results for a domain stay in a temporary cache for up to 7 days, so that repeat lookups are faster.</p>
 
             <h2>2. Information collected automatically</h2>
             <p>Like most websites, our web server may keep standard log files that include your IP address, browser type, pages visited and the date and time of the visit. These logs are used only for security, troubleshooting and preventing abuse, and are deleted regularly.</p>

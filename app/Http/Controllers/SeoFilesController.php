@@ -123,7 +123,7 @@ class SeoFilesController extends Controller
             '',
             "{$name} is a free website with ".count($tools).' online tools for PDFs, images, text, calculations and developers. File and text tools run entirely in the visitor\'s browser: files and text are never uploaded. There is no sign up, no daily limit and no watermark.',
             '',
-            'Lookup tools that need the internet ('.implode(', ', $lookups).') send the address you enter, or read your IP address, through our server; nothing is stored.',
+            'Lookup tools that need the internet ('.implode(', ', $lookups).') send the address you enter, or read your IP address, through our server. We keep no record of who looked up what; results for a domain are cached for up to 7 days.',
             '',
             'Languages indexed by search engines: '.collect(Locale::indexable())->map(fn ($code) => Locale::all()[$code]['name'].' ('.Locale::url('/', $code).')')->implode(', ').'. Each page exists in these languages under the same path with the language prefix. Guides are in English only.',
         ];
