@@ -83,7 +83,7 @@ npx playwright test
 
 echo "== 5. Package"
 # Committed files plus the build; secrets, databases, logs and caches can't get in.
-git archive --format=tar -o "$TMP/release.tar" "$COMMIT"
+git -c tar.umask=0022 archive --format=tar -o "$TMP/release.tar" "$COMMIT"
 tar -rf "$TMP/release.tar" public/build
 gzip -c "$TMP/release.tar" > "$TMP/release.tgz"
 ls -lh "$TMP/release.tgz" | awk '{print $5}'

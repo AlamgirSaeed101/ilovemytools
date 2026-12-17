@@ -23,7 +23,7 @@ After every deploy, `scripts/purge-cloudflare.sh` empties the Cloudflare cache (
 
 ## Cache purge on deploy
 
-`scripts/purge-cloudflare.sh` (Linux/macOS/Git Bash, used by GitHub Actions) and
+`scripts/purge-cloudflare.sh` (Linux/macOS/Git Bash, used by `scripts/deploy.sh`) and
 `scripts/purge-cloudflare.ps1` (Windows PowerShell) read `CF_API_TOKEN` and `CF_ZONE_ID` from the
 environment, or from the project's `.env` file when they are not set. The token needs only the
 "Zone → Cache Purge" permission for this zone. Never commit the values.
@@ -31,9 +31,8 @@ environment, or from the project's `.env` file when they are not set. The token 
 - No arguments: purge everything.
 - With URLs: purge only those (sent in batches of 30), always plus `/sitemap.xml` and `/llms.txt`.
 
-GitHub Actions runs it as the last step of `.github/workflows/deploy.yml` when the repository
-secrets `CF_API_TOKEN` and `CF_ZONE_ID` exist (Settings → Secrets and variables → Actions); without
-them the step is skipped with a warning.
+`scripts/deploy.sh` runs it after each deploy when `CF_API_TOKEN` and `CF_ZONE_ID` are filled in in
+`.env.deploy` (on the owner's computer, never committed); without them the step is skipped with a warning.
 
 ## Real visitor IP
 

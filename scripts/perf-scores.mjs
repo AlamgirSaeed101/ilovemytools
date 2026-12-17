@@ -1,5 +1,5 @@
 // Mobile Lighthouse scores for the live site's key pages, written to docs/perf-scores.md.
-// Runs in GitHub Actions after each deploy (.github/workflows/perf.yml): a cloud machine measures
+// Run by hand on a cloud machine (needs Linux or macOS, and lighthouse installed globally): that measures
 // close to Google's PageSpeed, unlike a slow local PC where Lighthouse's 4x CPU slowdown overshoots.
 // Each page runs 3 times and the median score is kept, since single runs vary by several points.
 import { execFileSync } from 'node:child_process';
@@ -52,5 +52,5 @@ const bench = 'cloud runner';
 const now = new Date().toISOString().replace('T', ' ').slice(0, 16);
 writeFileSync(
     'docs/perf-scores.md',
-    `# Mobile Lighthouse scores (live site)\n\nMeasured ${now} UTC from GitHub Actions (${bench}), median of ${RUNS} runs per page, mobile emulation with simulated throttling (same method as PageSpeed Insights).\nTarget: performance 90+ on every page.\n\n| Page | Perf | A11y | Best practices | SEO | FCP | LCP | TBT | CLS |\n|---|---|---|---|---|---|---|---|---|\n${rows.join('\n')}\n`,
+    `# Mobile Lighthouse scores (live site)\n\nMeasured ${now} UTC (${bench}), median of ${RUNS} runs per page, mobile emulation with simulated throttling (same method as PageSpeed Insights).\nTarget: performance 90+ on every page.\n\n| Page | Perf | A11y | Best practices | SEO | FCP | LCP | TBT | CLS |\n|---|---|---|---|---|---|---|---|---|\n${rows.join('\n')}\n`,
 );

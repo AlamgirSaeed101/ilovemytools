@@ -1,9 +1,9 @@
 # Daily improvement routine
 
 This file drives the scheduled Claude routine that improves ilovemytools.store every day.
-Each run: read this file, do the **first unchecked item** in the backlog (or the first failing-CI fix),
-test, commit, push to `main`, and add ONE short line (max 300 characters) to `docs/routine-log.md`. GitHub Actions
-(`.github/workflows/deploy.yml`) runs every test suite and deploys only if all of them pass.
+Each run: read this file, do the **first unchecked item** in the backlog (or fix failing tests on `main` first),
+test, commit, push to `main`, and add ONE short line (max 300 characters) to `docs/routine-log.md`. Pushing
+does not publish: there are no GitHub Actions any more. The owner deploys from their computer with `scripts/deploy.sh`, which runs every test suite first.
 
 Read Parts 1-2 of `TOOLS_SPEC_PROMPT.md` (architecture, SEO rules: lines 1-87) before changing anything. Read Part 3/4 only for the one tool you are working on (grep its name), not the whole file.
 
@@ -13,7 +13,7 @@ Read Parts 1-2 of `TOOLS_SPEC_PROMPT.md` (architecture, SEO rules: lines 1-87) b
 
 0. **Honest dates (owner, 4 Nov 2026).** Change a tool's or guide's `updated` date only when that page's own visible content really changed, never in bulk or to look fresh. Only en, de and it are indexed (`config/locales.php`); don't add languages without the owner. AdSense is under a "Low value content" review: prefer first-hand content (real tests, limits, worked examples) over more templated pages.
 
-1. **Start with CI.** Run `gh run list --limit 3`. If the latest run on `main` failed, fixing it is today's task: open the log (`gh run view <id> --log-failed`), fix the cause, and push. Nothing else until CI is green.
+1. **Start with green tests.** There is no CI. Run the test commands in rule 7 on `main` before changing anything. If one fails, fixing it is today's task. Nothing else until all of them pass.
 2. **One item per run.** One new tool, or one SEO item. Small, finished, tested changes. Never leave half-built work on `main`.
 3. **Everything runs in the browser.** No paid APIs, no API keys, no server-side file processing, no new server endpoints. Heavy libraries are lazy-loaded inside the tool.
 4. **Every language in `config/locales.php` (now 10: en, es, pt, fr, de, it, pl, ko, zh, ur).** (Indexing is separate, owner decision 4 Nov 2026, renewed 30 Nov: only languages with `'ready' => true` in `config/locales.php` (en, de, it) are indexed; es, pt, fr, pl, ko, zh and ur are noindex, legal pages are indexed in English only, guides are English only and must never be linked as /{lang}/guides. Never add hreflang or sitemap entries outside that policy. Text still goes into all 10 languages for visitors.) Every new or CHANGED text (including reworded headings, titles, descriptions and FAQs) must be updated in ALL of them, not only es, pt, fr, de and it. Urdu is right-to-left; Chinese is Traditional (Taiwan/Hong Kong):
@@ -23,8 +23,8 @@ Read Parts 1-2 of `TOOLS_SPEC_PROMPT.md` (architecture, SEO rules: lines 1-87) b
    The translation tests fail if anything is missing. Write natural, native-quality translations; don't copy English.
 5. **Honest content only.** Never invent people, reviews, ratings, user counts, awards, testimonials, statistics or sources. Only cite sources you actually fetched. Items that need facts from the owner (for example real names or social profiles) are marked *(owner input)*. Skip those and leave them unchecked.
 6. **SEO rules** (from `TOOLS_SPEC_PROMPT.md` Part 2): title ≤ 60 chars with the main keyword first, description 140-155 chars (no truncation "…"), one H1 matching the search phrase, 4-5 real FAQs, 2-4 related tools, `updated` date set to today.
-7. **Tests.** `tests/e2e/smoke.spec.js` opens EVERY tool in EVERY language and must pass before any push. Add Vitest tests for new logic in `resources/js/lib`. Add an e2e test in `tests/e2e/tools.spec.js` that uses the tool end to end. Run everything locally: `npm run build && npm test && php artisan test && npx playwright test`. **Do not push until all of it passes**: every red CI run emails the owner. If Google Chrome isn't installed, run Playwright against local Chromium; console errors from Google Fonts (blocked by sandbox proxies) are ignored by `tests/e2e/helpers.js`, so any remaining e2e failure is real. Never hard-code tool or category counts in tests; read them from `/api/site` so a new tool can't break existing tests.
-8. **Never touch secrets or the server.** Don't edit `.env`, GitHub secrets or `scripts/cpanel/deploy.sh` credentials handling, and never SSH to the server yourself. Deploys happen only through CI.
+7. **Tests.** `tests/e2e/smoke.spec.js` opens EVERY tool in EVERY language and must pass before any push. Add Vitest tests for new logic in `resources/js/lib`. Add an e2e test in `tests/e2e/tools.spec.js` that uses the tool end to end. Run everything locally: `npm run build && npm test && php artisan test && npx playwright test`. **Do not push until all of it passes**: nothing else checks it before the owner's next deploy, which stops on any failure. If Google Chrome isn't installed, run Playwright against local Chromium; console errors from Google Fonts (blocked by sandbox proxies) are ignored by `tests/e2e/helpers.js`, so any remaining e2e failure is real. Never hard-code tool or category counts in tests; read them from `/api/site` so a new tool can't break existing tests.
+8. **Never touch secrets or the server.** Don't edit `.env`, `.env.deploy` or `scripts/cpanel/deploy.sh` credentials handling, and never SSH to the server or deploy from a routine. Only the owner's computer deploys (`bash scripts/deploy.sh`).
 9. **AdSense policy.** No ads inside tool UIs. No content about piracy, downloading copyrighted media (YouTube/Instagram downloaders), hacking or adult topics.
 10. **Commit message:** `feat(tool): add JPG to PDF` / `seo: ...` / `fix: ...`, with a short body saying what changed.
 11. **Tell the owner.** After pushing (or when the run ends early), comment on the pinned issue #1 "Daily site updates": `gh issue comment 1 --body-file update.md`. GitHub emails the owner each comment. Use plain, non-technical English and this shape:
@@ -32,13 +32,13 @@ Read Parts 1-2 of `TOOLS_SPEC_PROMPT.md` (architecture, SEO rules: lines 1-87) b
     ### <date>
     **Changed today**
     - <what visitors will notice, e.g. "New Tip Calculator at ilovemytools.store/tip-calculator (10 languages)">
-    **Status:** CI <passed/failed> · live <yes/no>
+    **Status:** tests <passed/failed> · waiting for the owner's deploy
     **Coming next**
     - <the next 2-3 unchecked backlog items>
     **Waiting on you** (only if something needs the owner)
     - <owner-input items still open>
     ```
-    If CI fails after your push, comment again saying what failed and that tomorrow's run fixes it first.
+    If you find a failing test after your push, comment again saying what failed and that the next run fixes it first.
 
 12. **Target markets.** The site serves every country, but ad revenue comes mostly from the US, UK, Canada,
     Australia and Western Europe (Germany, the Nordics, Switzerland, the Netherlands, France). So: research

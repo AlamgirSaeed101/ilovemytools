@@ -9,6 +9,9 @@ Layout on the server:
 
 ## Update the live site
 
+Run `bash scripts/deploy.sh` on the owner's computer: it tests, uploads and deploys `origin/main`
+(settings in `.env.deploy`, see the top of the script). The steps below are the manual way.
+
 1. On your computer: `npm run build` (and delete `public/hot` if it exists).
 2. Pack the project without `node_modules`, `vendor`, `.env`, logs and caches:
 
