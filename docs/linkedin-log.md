@@ -93,3 +93,5 @@ Tools already announced on LinkedIn (one per line: date and slug). The daily rou
 2026-12-15 countdown-timer company
 2026-12-16 sleep-calculator personal
 2026-12-16 sleep-calculator company
+2026-12-17 edit-pdf personal
+2026-12-17 edit-pdf company
