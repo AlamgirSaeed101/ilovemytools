@@ -12,7 +12,7 @@ class HomeFaq
     public static function all(): array
     {
         $name = (string) config('site.name');
-        $languages = implode(', ', array_map(fn (array $l) => $l['native'], Locale::all()));
+        $languages = implode(', ', array_map(fn (string $code) => Locale::all()[$code]['native'], Locale::ready()));
 
         return [
             [
@@ -29,7 +29,7 @@ class HomeFaq
             ],
             [
                 'q' => Locale::t('Which languages is {name} available in?', ['name' => $name]),
-                'a' => Locale::t('{name} is available in {count} languages: {languages}.', ['name' => $name, 'count' => count(Locale::all()), 'languages' => $languages]),
+                'a' => Locale::t('{name} is available in {count} languages: {languages}.', ['name' => $name, 'count' => count(Locale::ready()), 'languages' => $languages]),
             ],
             [
                 'q' => Locale::t('How can I suggest a new tool or report a problem?'),

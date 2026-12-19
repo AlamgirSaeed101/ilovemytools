@@ -17,7 +17,7 @@ class BrandFaq
         $founder = (string) (config('site.founder')['name'] ?? '');
         $year = (string) config('site.founded');
         $tools = count(config('tools', []));
-        $languages = count(Locale::all());
+        $languages = count(Locale::ready());
 
         return array_values(array_filter([
             [

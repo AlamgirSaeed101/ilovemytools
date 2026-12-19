@@ -27,6 +27,8 @@ const eyebrow = 'm-0 mb-1.5 text-[0.72rem] font-extrabold tracking-[0.14em] text
 const sectionTitle = 'm-0 text-[clamp(1.6rem,3vw,2.1rem)] font-extrabold tracking-tight';
 const gradient = { background: 'linear-gradient(135deg, var(--accent), var(--accent2, var(--accent)))' };
 
+/** Languages visitors can choose: the same "ready" ones as the language menu. */
+const readyLocales = (site) => site.locales.filter((l) => l.ready !== false);
 const byOrder = (a, b) => CATEGORY_ORDER.indexOf(a.slug) - CATEGORY_ORDER.indexOf(b.slug);
 
 /** A white "floating" icon bubble used in the hero decoration. */
@@ -80,10 +82,10 @@ function HeroDecoration({ site }) {
                 <div className="grid h-full place-items-center rounded-2xl bg-white p-3 text-center shadow-[0_12px_28px_-14px_rgb(15_23_42/0.35)]">
                     <div>
                         <span className="block text-[0.6rem] leading-tight font-extrabold tracking-wider text-slate-500 uppercase">
-                            {tn('Available in {count} language', 'Available in {count} languages', site.locales.length)}
+                            {tn('Available in {count} language', 'Available in {count} languages', readyLocales(site).length)}
                         </span>
                         <span className="mt-2.5 flex flex-wrap justify-center gap-1">
-                            {site.locales.map((l) => (
+                            {readyLocales(site).map((l) => (
                                 <span key={l.code} className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[0.62rem] font-extrabold text-slate-700 uppercase">
                                     {l.code}
                                 </span>
@@ -290,7 +292,7 @@ export default function Home() {
                     <ul className="m-0 grid list-none grid-cols-2 gap-y-5 p-0 text-center md:grid-cols-4">
                         {[
                             [formatNumber(site.tools.length), t('free tools')],
-                            [formatNumber(site.locales.length), t('Languages')],
+                            [formatNumber(readyLocales(site).length), t('Languages')],
                             ['0', t('files uploaded')],
                             ['100%', t('Free')],
                         ].map(([value, label]) => (

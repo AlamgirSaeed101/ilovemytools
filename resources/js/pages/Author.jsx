@@ -22,7 +22,7 @@ export default function Author() {
                 <p className="lead">Founder and developer of {site.name}, based in Islamabad, Pakistan.</p>
                 <p>
                     {name} is a full-stack developer. He founded {site.name} in {site.founded} and builds and maintains every tool on the site: {site.tools.length} free online tools for PDFs, images, text, calculations and developers, available in{' '}
-                    {site.locales.length} languages.
+                    {site.locales.filter((l) => l.ready !== false).length} languages.
                 </p>
                 <p>The file tools run in your browser with open-source libraries such as PDF.js and pdf-lib, so your files are never uploaded. Before every release, automated tests open every tool in every language and check real results.</p>
 
