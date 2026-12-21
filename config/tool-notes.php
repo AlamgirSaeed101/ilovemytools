@@ -159,7 +159,7 @@ return [
                 'heading' => 'Scanned pages and password-protected files',
                 'list' => [
                     'A scanned page (a picture of a page, with no text in the file) offered no text to edit. The editor said "No editable text was found on this page (it may be a scanned image)." and Find and replace said "No matches found." Adding new text on top worked.',
-                    'A password-protected PDF did not open, and the editor gave no reason: the panel stayed empty apart from the "Choose another PDF" button. Remove the password first with the Unlock PDF tool.',
+                    'A password-protected PDF did not open. In our test the editor gave no reason, only a "Choose another PDF" button; we fixed that the same day, and it now says the file is password-protected. Remove the password first with the Unlock PDF tool.',
                 ],
             ],
             [

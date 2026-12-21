@@ -178,7 +178,7 @@ export default function EditPdf({ initialMode } = {}) {
     const autosaveTimerRef = useRef(null);
     const wmPreviewCanvasRef = useRef(null);
     const wmPreviewRenderDocRef = useRef(null);
-    const { status, doc, renderDoc, pageCount } = usePdfDoc(file, { keepFonts: true });
+    const { status, doc, renderDoc, pageCount, error: loadError } = usePdfDoc(file, { keepFonts: true });
     const thumbs = usePageThumbnails(renderDoc, pageCount);
     const [continuous, setContinuous] = useState(false);
     // Form values that differ from what the PDF came with (a value restored from a saved session
@@ -1162,9 +1162,10 @@ export default function EditPdf({ initialMode } = {}) {
     }
 
     if (status === 'error') {
+        // Why the file could not be opened (password-protected, damaged, over 200 MB) comes from the loader.
         return (
             <div className="stack">
-                <Notice type="error">{error}</Notice>
+                <Notice type="error">{loadError || error}</Notice>
                 <button type="button" className="btn" onClick={() => confirmDiscard() && openFile([])}>{t('Choose another PDF')}</button>
             </div>
         );

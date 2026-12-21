@@ -845,6 +845,13 @@ test.describe('PDF tools', () => {
         expect(text).toContain('Hello World');
     });
 
+    test('edit PDF says why a file could not be opened', async ({ page }) => {
+        await openTool(page, 'edit-pdf');
+        await page.getByTestId('file-input').setInputFiles({ name: 'notes.pdf', mimeType: 'application/pdf', buffer: Buffer.from('These are plain notes, not a PDF.') });
+        await expect(page.locator('.tool-panel').getByText('"notes.pdf" could not be read. It may be damaged or not a real PDF.')).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Choose another PDF' })).toBeVisible();
+    });
+
     test('edit PDF changes existing text in place, and find and replace works across pages', async ({ page }) => {
         await openTool(page, 'edit-pdf');
         await page.getByTestId('file-input').setInputFiles({ name: 'contract.pdf', mimeType: 'application/pdf', buffer: await makePdf(2) });
