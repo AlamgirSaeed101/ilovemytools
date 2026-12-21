@@ -4,6 +4,58 @@
 
 **Correction, 16 Dec 2026:** Search Console was not unreachable. Only the Windsor.ai connection was; OpenSEO reads it. 8-14 Dec: 5 impressions, 0 clicks. Impressions fell from 145 on 16 Oct to 0 on 18 Oct and have stayed at 0-5 a day. The Pages report (updated 11 Dec) shows 67 URLs indexed and 680 not. There are no manual actions or security issues, and Google lists 0 external links.
 
+## Week ending 2026-12-20
+
+**Search Console still unreachable (10th straight week); GA4 is working.** A direct `searchconsole` pull via Windsor.ai returns the same error as every week since 1 Nov: "No searchconsole accounts are configured for mas032746gmailcom." `get_connectors` again shows only one connected account — `googleanalytics4` (`517324997`). This week the OpenSEO connector (rule 14's named fallback) was also checked: it is connected at the Claude.ai organization level, but its tools are not enabled in this chat session, so it could not be called either — no Search Console data could be retrieved from any source. **No impressions, clicks, queries, pages or position this week, so this week cannot be flagged RECOVERY STARTED or DROP** (that flag needs Search Console impressions). No numbers were estimated or carried forward.
+
+**Freeze status (rule 14):** Google's status page (https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) shows the December 2026 core update (started 24 Nov 2026) ended around 17 Dec 2026, and a new January 2027 core update started 16 Dec 2026 and appears to still be rolling out. The page freeze runs until two weeks after the December update's end (roughly 31 Dec 2026), so it **remains in force** — this report made no title/description/H1/intro/FAQ edits.
+
+### GA4 (last 7 days, 14–20 Dec 2026)
+
+| Date | Sessions | Engaged sessions | Engagement rate |
+|---|---|---|---|
+| 2026-12-14 | 12 | 1 | 8.33% |
+| 2026-12-15 | 6 | 2 | 33.33% |
+| 2026-12-16 | 18 | 2 | 11.11% |
+| 2026-12-17 | 28 | 2 | 7.14% |
+| 2026-12-18 | 34 | 5 | 14.71% |
+| 2026-12-19 | 26 | 3 | 11.54% |
+| 2026-12-20 | 17 | 2 | 11.76% |
+| **Total** | **141** | **17** | **12.06%** |
+
+### Top 10 landing pages by sessions (last 7 days, GA4)
+
+| Landing page | Sessions | Engaged sessions |
+|---|---|---|
+| / (home) | 25 | 5 |
+| /guides/how-to-check-if-an-online-tool-uploads-your-file | 8 | 1 |
+| /redact-pdf | 7 | 0 |
+| /zh (Chinese home) | 5 | 0 |
+| /jpg-to-pdf | 4 | 0 |
+| /merge-pdf | 3 | 0 |
+| /zh/about | 3 | 1 |
+| /avif-to-jpg | 2 | 1 |
+| /compound-interest-calculator | 2 | 1 |
+| /countdown-timer | 2 | 0 |
+
+(/de/html-to-pdf, /de/pdf-to-jpg, /delete-pdf-pages, /guides/how-to-convert-word-to-pdf, /image-compressor, /it/unlock-pdf, /jpg-to-png, /json-formatter, /pdf-to-jpg, /rotate-pdf, /sleep-calculator and /stopwatch also had 2 sessions each, tied with the bottom of this list; 78 distinct landing pages registered at least 1 session this week.)
+
+No Search Console top pages or top queries this week (data unavailable). See the 2026-10-24 report below for the last real Search Console numbers and the 8-week trend table.
+
+### Findings
+
+1. Search Console has now been unreachable for 10 straight weeks (since 1 Nov) via Windsor.ai; this week's check of the OpenSEO fallback named in rule 14 also failed — not because Search Console itself is down, but because OpenSEO's tools aren't enabled in this chat session. Neither path produced a single impression, click or position number.
+2. GA4 sessions this week: 141 total, 17 engaged sessions (12.06% overall engagement rate) — up from last week's 174 total but spread more evenly across the week, with no single day dominating.
+3. Unlike the last two weeks, no day this week shows the "huge low-engagement single day" pattern flagged as likely bot traffic — daily sessions ranged 6–34 with engagement rates of 7–33% throughout, which reads more like ordinary traffic.
+4. /redact-pdf landed 7 sessions this week with 0 engaged sessions — worth a functional/UX check (not a content edit) once it can be prioritized.
+5. Google's status page shows the December 2026 and January 2027 core updates running back-to-back with almost no gap (Dec update ends ~17 Dec, Jan update starts 16 Dec) — the freeze's "two weeks after the update ends" clock is running against the December update, but a new update already rolling out means real quiet may not arrive until the January update also finishes.
+
+### Recommended actions (owner decision only — no page edits made)
+
+1. Enable the OpenSEO connector's tools for this chat session (or fix the Windsor.ai account/plan limit for `searchconsole`) — this is now the only blocker to seeing real Search Console data, 10 weeks running.
+2. Once Search Console data resumes, check /redact-pdf (7 GA4 sessions this week, 0 engaged) for a functional issue before any content change.
+3. Consider re-anchoring the rule-14 freeze end date to whichever of the December 2026 or January 2027 core updates finishes later, given how little gap exists between them — resuming page edits right as a new update is still rolling out risks the same "quality re-evaluation" pattern.
+
 ## Week ending 2026-12-13
 
 **Search Console unreachable for an 8th straight week; GA4 is working.** `get_connectors` shows only one connected account — `googleanalytics4` (`517324997`) — and a direct `searchconsole` pull returns: "No searchconsole accounts are configured for mas032746gmailcom." This is the same Windsor.ai Free-plan single-account-slot blocker reported every week since 1 Nov: the one slot the Free plan allows is currently held by GA4, not Search Console. **No Search Console data again this week — no impressions, clicks, queries, pages or position — so this week cannot be flagged RECOVERY STARTED or DROP** (that flag needs Search Console impressions). No numbers were estimated or carried forward.
