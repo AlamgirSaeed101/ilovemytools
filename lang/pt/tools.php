@@ -1418,7 +1418,7 @@ return [
             ],
             [
                 'heading' => 'O que é uma boa pontuação?',
-                'body' => 'A escala é logarítmica: subir de 2 para 3 exige muito menos links do que subir de 8 para 9. Sites novos costumam começar perto de 0, sites pequenos já estabelecidos ficam entre 2 e 4, marcas conhecidas entre 5 e 7, e só os maiores sites da internet chegam a 9 ou 10. Compare um site com outros do mesmo nicho, não com os gigantes.',
+                'body' => 'A escala é logarítmica e, na prática, as pontuações se concentram no topo. Quando verificamos 52 sites em dezembro de 2026, todos os sites conhecidos tiveram 9 ou mais (google.com 9,99, bbc.co.uk 9,16), sites de ferramentas populares ficaram entre 6,7 e 9,1, e dois blogs pessoais com 1.000 a 1.400 domínios de referência tiveram 7,0 e 7,8. Um site com menos de três meses teve 0,18. Portanto, um 7 não significa uma grande marca. Compare um site com outros do mesmo nicho e olhe também os domínios de referência e a posição global, não só a pontuação.',
             ],
             [
                 'heading' => 'O que mostram os detalhes do domínio?',

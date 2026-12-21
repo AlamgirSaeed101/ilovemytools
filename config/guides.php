@@ -283,7 +283,7 @@ return [
         'tool' => 'avif-to-webp',
         'related' => ['image-compressor', 'avif-to-jpg', 'webp-to-png', 'png-to-jpg'],
         'published' => '2026-10-30',
-        'updated' => '2026-10-30',
+        'updated' => '2026-12-21',
         'sections' => [
             [
                 'heading' => 'The short answer',
@@ -337,6 +337,40 @@ return [
                 ],
             ],
             [
+                'heading' => 'Speed: how long each format takes to write and to open',
+                'paragraphs' => [
+                    'Added on 21 December 2026. The October test measured only file size, so we timed the same 24 images with the same settings. Writing was timed in sharp 0.35.6 (libvips 8.18.8, libaom 3.15.3); opening was timed in Chrome 159, as the time to turn the finished file back into pixels. Each figure is the median of 5 runs per image and then the median of the 8 images in the set, on one desktop PC (AMD Ryzen 5 3600, 16 GB of memory, Windows 11). The file sizes of this run matched October\'s medians exactly.',
+                    'AVIF was the slowest to write for all 24 images: between 3.1 and 8.5 times slower than the JPG of the same image. That hardly matters when you convert a few images once, but it adds up if a server converts images on the fly. WebP took between 0.9 and 1.9 times as long as JPG.',
+                    'Opening is a much smaller difference. AVIF took 3 to 5 thousandths of a second longer than JPG per image, which nobody will notice on one picture; on a page with dozens of large images it is one more reason to size images properly.',
+                    'These are timings from one computer. Compare the formats with each other, not with numbers from another machine.',
+                ],
+                'table' => [
+                    'headers' => ['Image set (8 each)', 'Write JPG', 'Write WebP', 'Write AVIF', 'Open JPG', 'Open WebP', 'Open AVIF'],
+                    'rows' => [
+                        ['Photo-like, 1600 x 1067', '92 ms', '132 ms', '346 ms', '7.3 ms', '7.9 ms', '10.6 ms'],
+                        ['Screenshot, 1440 x 900', '82 ms', '76 ms', '406 ms', '4.9 ms', '7.6 ms', '10.0 ms'],
+                        ['Graphic with transparency, 800 x 800', '34 ms', '64 ms', '250 ms', '2.4 ms', '5.5 ms', '6.5 ms'],
+                    ],
+                ],
+            ],
+            [
+                'heading' => 'What a browser\'s own encoder produces',
+                'paragraphs' => [
+                    'Online tools that work inside your browser, including ours, do not use sharp: they ask the browser to save the image. So we also saved the same 24 images with Chrome 159\'s built-in encoder at quality 0.8 and compared the sizes with the sharp files at quality 80.',
+                    'WebP came out almost the same either way, within 1% to 3%. JPG did not: Chrome\'s JPGs were a median 56% larger for the photo-like images and about 26% larger for screenshots and graphics, because sharp uses the mozjpeg encoder, which packs JPG more tightly. We did not measure whether Chrome\'s larger JPGs also keep more detail.',
+                    'Chrome could not write AVIF at all. Asked for an AVIF file, it returned a PNG instead. That is why browser-based tools, including ours, can open AVIF files but save as JPG, PNG or WebP.',
+                    'The practical point: if you compress in a browser tool and size matters most, choose WebP as the output. You get close to what a server-side encoder would give, which is not true of JPG.',
+                ],
+                'table' => [
+                    'headers' => ['Image set (8 each)', 'JPG from sharp (mozjpeg)', 'JPG from Chrome', 'WebP from sharp', 'WebP from Chrome'],
+                    'rows' => [
+                        ['Photo-like', '50.7 KB', '81.5 KB', '23.4 KB', '23.8 KB'],
+                        ['Screenshot', '83.1 KB', '105.2 KB', '53.6 KB', '54.0 KB'],
+                        ['Graphic with transparency', '22.4 KB', '27.6 KB', '18.8 KB', '19.8 KB'],
+                    ],
+                ],
+            ],
+            [
                 'heading' => 'Limitations: read these before quoting the numbers',
                 'list' => [
                     'The images are synthetic. They mimic photos, screenshots and graphics but are not real camera pictures, so treat the photo row as indicative only.',
@@ -344,7 +378,7 @@ return [
                     'SSIM is a rough proxy for what people see: we measured brightness only, it ignores colour, and it rewards keeping noise. A perceptual metric or a viewing test could rank the formats differently.',
                     '"Quality 80" is not the same thing in JPG, WebP and AVIF; that is why the matched-quality table exists.',
                     'Lossless WebP and optimised PNG were not tested; this is a lossy comparison.',
-                    'Encoding time was not measured. In practice AVIF is much slower to encode than JPG or WebP, which matters if you convert images on the fly.',
+                    'Encoding and decoding time were not part of the October run. We measured both in December 2026; see the two sections below.',
                 ],
             ],
             [

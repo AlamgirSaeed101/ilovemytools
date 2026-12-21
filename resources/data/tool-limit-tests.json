@@ -1,0 +1,1128 @@
+{
+    "authority-checks": {
+        "tested": "2026-12-21",
+        "tool": "domain-authority-checker",
+        "machine": {
+            "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+            "memoryGB": 16,
+            "os": "Windows_NT 10.0.26300",
+            "chrome": "159.0.8154.59"
+        },
+        "inputs": {
+            "status": 200,
+            "seconds": 2.7,
+            "requestBytes": 230,
+            "rows": [
+                [
+                    "wikipedia.org",
+                    "9.63",
+                    "#37",
+                    "659,054"
+                ],
+                [
+                    "github.com",
+                    "9.54",
+                    "#18",
+                    "321,219"
+                ],
+                [
+                    "bbc.co.uk",
+                    "9.16",
+                    "#358",
+                    "116,769"
+                ],
+                [
+                    "en.wikipedia.org",
+                    "Not found",
+                    "–",
+                    "–"
+                ],
+                [
+                    "blog.cloudflare.com",
+                    "Not found",
+                    "–",
+                    "–"
+                ]
+            ],
+            "notices": [
+                "Skipped (not a domain): münchen.de, 8.8.8.8, localhost, not, a, domain, hello@example.com"
+            ]
+        },
+        "tiers": {
+            "status": 200,
+            "seconds": 2.3,
+            "requestBytes": 770,
+            "notices": [],
+            "groups": {
+                "giants": [
+                    [
+                        "google.com",
+                        "9.99",
+                        "#2",
+                        "2,713,348"
+                    ],
+                    [
+                        "facebook.com",
+                        "9.95",
+                        "#3",
+                        "2,802,195"
+                    ],
+                    [
+                        "instagram.com",
+                        "9.91",
+                        "#5",
+                        "2,225,863"
+                    ],
+                    [
+                        "youtube.com",
+                        "9.87",
+                        "#8",
+                        "2,231,725"
+                    ],
+                    [
+                        "linkedin.com",
+                        "9.82",
+                        "#12",
+                        "1,660,562"
+                    ],
+                    [
+                        "apple.com",
+                        "9.66",
+                        "#17",
+                        "782,842"
+                    ],
+                    [
+                        "wikipedia.org",
+                        "9.63",
+                        "#37",
+                        "659,054"
+                    ],
+                    [
+                        "microsoft.com",
+                        "9.54",
+                        "#27",
+                        "432,776"
+                    ],
+                    [
+                        "github.com",
+                        "9.54",
+                        "#18",
+                        "321,219"
+                    ],
+                    [
+                        "amazon.com",
+                        "9.47",
+                        "#59",
+                        "386,292"
+                    ]
+                ],
+                "wellKnown": [
+                    [
+                        "cloudflare.com",
+                        "9.78",
+                        "#6",
+                        "827,901"
+                    ],
+                    [
+                        "wordpress.org",
+                        "9.61",
+                        "#16",
+                        "320,455"
+                    ],
+                    [
+                        "mozilla.org",
+                        "9.45",
+                        "#65",
+                        "227,823"
+                    ],
+                    [
+                        "adobe.com",
+                        "9.43",
+                        "#40",
+                        "221,901"
+                    ],
+                    [
+                        "spotify.com",
+                        "9.4",
+                        "#88",
+                        "315,204"
+                    ],
+                    [
+                        "w3.org",
+                        "9.33",
+                        "#71",
+                        "94,041"
+                    ],
+                    [
+                        "reddit.com",
+                        "9.3",
+                        "#122",
+                        "187,427"
+                    ],
+                    [
+                        "nytimes.com",
+                        "9.28",
+                        "#164",
+                        "218,625"
+                    ],
+                    [
+                        "harvard.edu",
+                        "9.23",
+                        "#299",
+                        "125,159"
+                    ],
+                    [
+                        "theguardian.com",
+                        "9.22",
+                        "#236",
+                        "174,329"
+                    ],
+                    [
+                        "bbc.co.uk",
+                        "9.16",
+                        "#358",
+                        "116,769"
+                    ],
+                    [
+                        "nasa.gov",
+                        "9.15",
+                        "#494",
+                        "68,254"
+                    ],
+                    [
+                        "imdb.com",
+                        "9.11",
+                        "#335",
+                        "91,962"
+                    ],
+                    [
+                        "stackoverflow.com",
+                        "9.01",
+                        "#284",
+                        "36,729"
+                    ],
+                    [
+                        "python.org",
+                        "9",
+                        "#398",
+                        "27,748"
+                    ]
+                ],
+                "toolSites": [
+                    [
+                        "canva.com",
+                        "9.12",
+                        "#288",
+                        "90,007"
+                    ],
+                    [
+                        "timeanddate.com",
+                        "8.66",
+                        "#1,695",
+                        "17,679"
+                    ],
+                    [
+                        "caniuse.com",
+                        "8.58",
+                        "#979",
+                        "7,326"
+                    ],
+                    [
+                        "tinypng.com",
+                        "8.44",
+                        "#2,176",
+                        "7,028"
+                    ],
+                    [
+                        "squoosh.app",
+                        "8.26",
+                        "#3,651",
+                        "2,741"
+                    ],
+                    [
+                        "regex101.com",
+                        "8.04",
+                        "#3,058",
+                        "2,308"
+                    ],
+                    [
+                        "smallpdf.com",
+                        "7.92",
+                        "#14,553",
+                        "3,686"
+                    ],
+                    [
+                        "convertio.co",
+                        "7.77",
+                        "#17,396",
+                        "1,710"
+                    ],
+                    [
+                        "ilovepdf.com",
+                        "7.67",
+                        "#19,012",
+                        "2,451"
+                    ],
+                    [
+                        "calculator.net",
+                        "7.67",
+                        "#18,315",
+                        "2,883"
+                    ],
+                    [
+                        "pdf24.org",
+                        "7.49",
+                        "#27,931",
+                        "1,474"
+                    ],
+                    [
+                        "jsonlint.com",
+                        "7.45",
+                        "#12,736",
+                        "943"
+                    ],
+                    [
+                        "sejda.com",
+                        "7.02",
+                        "#33,369",
+                        "734"
+                    ],
+                    [
+                        "freeconvert.com",
+                        "7.02",
+                        "#34,488",
+                        "730"
+                    ],
+                    [
+                        "wordcounter.net",
+                        "6.68",
+                        "#59,436",
+                        "737"
+                    ]
+                ],
+                "smaller": [
+                    [
+                        "example.com",
+                        "9.11",
+                        "#192",
+                        "59,494"
+                    ],
+                    [
+                        "curl.se",
+                        "8.56",
+                        "#2,414",
+                        "3,019"
+                    ],
+                    [
+                        "sqlite.org",
+                        "8.53",
+                        "#1,904",
+                        "5,759"
+                    ],
+                    [
+                        "commoncrawl.org",
+                        "7.89",
+                        "#11,788",
+                        "1,759"
+                    ],
+                    [
+                        "jvns.ca",
+                        "7.82",
+                        "#15,898",
+                        "1,414"
+                    ],
+                    [
+                        "httpbin.org",
+                        "7.78",
+                        "#12,139",
+                        "1,348"
+                    ],
+                    [
+                        "lobste.rs",
+                        "7.53",
+                        "#23,295",
+                        "1,169"
+                    ],
+                    [
+                        "danluu.com",
+                        "7.02",
+                        "#42,913",
+                        "1,036"
+                    ],
+                    [
+                        "libvips.org",
+                        "6.22",
+                        "#48,166",
+                        "172"
+                    ],
+                    [
+                        "ilovemytools.store",
+                        "0.18",
+                        "#68,008,041",
+                        "–"
+                    ],
+                    [
+                        "pdf-lib.js.org",
+                        "Not found",
+                        "–",
+                        "–"
+                    ],
+                    [
+                        "sharp.pixelplumbing.com",
+                        "Not found",
+                        "–",
+                        "–"
+                    ]
+                ]
+            }
+        },
+        "details": {
+            "waitedSeconds": 12,
+            "panel": "Domains (one per line, up to 100) 1 of 100 domains · full URLs are fine, they are reduced to the domain. Check authority Clear 1 Domains checked 1 With a score 9.63 Average score Sort by Highest score Domain A-Z Your order Download CSV Domain authority results DOMAIN SCORE (0-10) GLOBAL RANK REFERRING DOMAINS DETAILS wikipedia.org 9.63 #37 659,054 Hide details Registration Registrar MarkMonitor Inc. Created 2001-01-13T00:12:14.754Z Age 25y 11m 8d Expires 2028-01-13T00:12:14Z Last updated 2026-12-17T09:30:31.483Z Status client delete prohibited, client transfer prohibited, client update prohibited Hosting Hosting network WIKIMEDIA - Wikimedia Foundation Inc. IP address 103.102.166.224, 2001:df2:e500:ed1a::1 ASN AS14907 Server country US DNS and email Nameservers ns0.wikimedia.org, ns1.wikimedia.org, ns2.wikimedia.org Mail servers mx-in2001.wikimedia.org, mx-in1001.wikimedia.org Security and authority HTTPS Valid certificate Certificate issuer Let's Encrypt Certificate expires 2027-03-03T18:11:15Z Score (0-10) 9.63 Global rank #37 Referring domains 659,054 Scores: OpenPageRank (0-10), based on the Common Crawl link graph. Details: registry RDAP records, public DNS and the site’s HTTPS certificate. Data from November 1, 2026."
+        },
+        "csv": {
+            "name": "domain-authority.csv",
+            "text": "Domain,OpenPageRank (0-10),Global rank,Referring domains\nwikipedia.org,9.63,37,659054\ngithub.com,9.54,18,321219\nilovemytools.store,0.18,68008041,0"
+        },
+        "hundred": {
+            "sent": 100,
+            "status": 200,
+            "seconds": 2.5,
+            "requestBytes": 1379,
+            "rows": 100,
+            "withScore": 98,
+            "notFound": [
+                "pdf-lib.js.org",
+                "sharp.pixelplumbing.com"
+            ],
+            "notices": []
+        },
+        "hundredAndOne": {
+            "sent": 101,
+            "status": null,
+            "rows": 100,
+            "notices": [
+                "Please enter at most 100 domains at a time."
+            ]
+        },
+        "largestUploadBytes": 1379,
+        "nonGetRequests": [
+            "POST /cdn-cgi/rum",
+            "POST /api/domain-authority",
+            "POST /api/domain-details"
+        ]
+    },
+    "edit-real-pdf": {
+        "tested": "2026-12-21",
+        "tool": "edit-pdf",
+        "machine": {
+            "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+            "memoryGB": 16,
+            "os": "Windows_NT 10.0.26300",
+            "chrome": "159.0.8154.59"
+        },
+        "chromePdf": {
+            "pages": 11,
+            "inputKB": 1136,
+            "fontsBefore": [
+                "/HAAAAA+ArialMT",
+                "/SAAAAA+Arial-BoldMT"
+            ],
+            "openSeconds": 0.4,
+            "editableBlocksOnPage1": 9,
+            "find": "double-spaced",
+            "replaceWith": "double spaced",
+            "inFileBefore": 8,
+            "toolSaid": "Replaced 8 times.",
+            "inFileAfter": 0,
+            "newWordingAfter": 8,
+            "saveSeconds": 1,
+            "outputKB": 1114,
+            "fontsAfter": [
+                "/DejaVuSans-5845",
+                "/DejaVuSans-Bold-7592",
+                "/DejaVuSans-BoldOblique-2163",
+                "/DejaVuSans-Oblique-4824",
+                "/HAAAAA+ArialMT",
+                "/Helvetica",
+                "/SAAAAA+Arial-BoldMT"
+            ],
+            "outputPages": 11
+        },
+        "scripts": {
+            "westernEuropean": {
+                "typed": "Café Zürich, 20 € für Ñandú",
+                "readBackExactly": true,
+                "readBack": "Café Zürich, 20 € für Ñandú",
+                "warnings": []
+            },
+            "polish": {
+                "typed": "Zażółć gęślą jaźń",
+                "readBackExactly": true,
+                "readBack": "Zażółć gęślą jaźń",
+                "warnings": []
+            },
+            "cyrillic": {
+                "typed": "Привет, мир",
+                "readBackExactly": true,
+                "readBack": "Привет, мир",
+                "warnings": []
+            },
+            "greek": {
+                "typed": "Καλημέρα κόσμε",
+                "readBackExactly": true,
+                "readBack": "Καλημέρα κόσμε",
+                "warnings": []
+            },
+            "arabic": {
+                "typed": "مرحبا بالعالم",
+                "readBackExactly": true,
+                "readBack": "مرحبا بالعالم",
+                "warnings": []
+            },
+            "chinese": {
+                "typed": "你好，世界",
+                "readBackExactly": false,
+                "readBack": "\u0000\u0000\u0000\u0000\u0000",
+                "warnings": []
+            },
+            "emoji": {
+                "typed": "Done ✅ 😀",
+                "readBackExactly": false,
+                "readBack": "Done \u0000 😀",
+                "warnings": []
+            }
+        },
+        "whiteout": {
+            "boxesPlaced": 1,
+            "coveredTextStillInFile": true,
+            "textReadBack": "Account number 4711-0815 This line stays visible."
+        },
+        "scan": {
+            "editableBlocks": 0,
+            "findSaid": "No matches found.",
+            "panelTail": "scan.pdf · 394 KB Choose another PDF Select Text Links Forms Images Sign Whiteout Annotate Shapes Watermark Undo Redo Find & replace 50% 75% 100% 125% 150% 200% Fit to width Apply changes No editable text was found on this page (it may be a scanned image). Replace all No matches found. 1 page Show all pages (scroll) 1 Previous page Page 1 of 1 Next page"
+        },
+        "big": {
+            "text300Pages": {
+                "pages": 300,
+                "inputMB": 0.2,
+                "openSeconds": 0.5,
+                "saveSeconds": 1,
+                "outputMB": 0.2,
+                "outputPages": 300
+            },
+            "text1000Pages": {
+                "pages": 1000,
+                "inputMB": 0.8,
+                "openSeconds": 0.8,
+                "saveSeconds": 4.6,
+                "outputMB": 0.8,
+                "outputPages": 1000
+            },
+            "scans50MB": {
+                "pages": 20,
+                "inputMB": 40.4,
+                "openSeconds": 1.2,
+                "saveSeconds": 0.3,
+                "outputMB": 40.4,
+                "outputPages": 20
+            },
+            "scans150MB": {
+                "pages": 60,
+                "inputMB": 121.3,
+                "openSeconds": 1,
+                "saveSeconds": 1.1,
+                "outputMB": 121.3,
+                "outputPages": 60
+            }
+        },
+        "passwordProtected": {
+            "panel": "Choose another PDF",
+            "dialogs": []
+        },
+        "largestUploadBytes": 857,
+        "nonGetRequests": [
+            "POST /cdn-cgi/rum"
+        ]
+    },
+    "image-limits": {
+        "tested": "2026-12-21",
+        "tool": "image-compressor",
+        "machine": {
+            "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+            "memoryGB": 16,
+            "os": "Windows_NT 10.0.26300",
+            "chrome": "159.0.8154.59"
+        },
+        "photo": {
+            "size": "4000x3000",
+            "kb": 4597
+        },
+        "quality": {
+            "20": {
+                "kb": 157,
+                "bytes": 160267,
+                "size": "4000x3000",
+                "seconds": 0.3,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 157 KB · 4000×3000 −97% Download ✕"
+            },
+            "40": {
+                "kb": 395,
+                "bytes": 404559,
+                "size": "4000x3000",
+                "seconds": 0.3,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 395 KB · 4000×3000 −91% Download ✕"
+            },
+            "60": {
+                "kb": 694,
+                "bytes": 710710,
+                "size": "4000x3000",
+                "seconds": 0.4,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 694 KB · 4000×3000 −85% Download ✕"
+            },
+            "75": {
+                "kb": 1143,
+                "bytes": 1170061,
+                "size": "4000x3000",
+                "seconds": 0.3,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 1.12 MB · 4000×3000 −75% Download ✕"
+            },
+            "90": {
+                "kb": 3279,
+                "bytes": 3357526,
+                "size": "4000x3000",
+                "seconds": 0.5,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 3.20 MB · 4000×3000 −29% Download ✕"
+            }
+        },
+        "webpAt75": {
+            "kb": 845,
+            "bytes": 865044,
+            "size": "4000x3000",
+            "seconds": 2,
+            "name": "photo-compressed.webp",
+            "line": "photo.jpg 4.49 MB → 845 KB · 4000×3000 −82% Download ✕"
+        },
+        "pngOut": {
+            "kb": 26816,
+            "bytes": 27459093,
+            "size": "4000x3000",
+            "seconds": 1.5,
+            "name": "photo-compressed.png",
+            "line": "photo.jpg 4.49 MB → 26.2 MB · 4000×3000 +483% Download ✕"
+        },
+        "maxWidth1920": {
+            "kb": 231,
+            "bytes": 236180,
+            "size": "1920x1440",
+            "seconds": 0.4,
+            "name": "photo-compressed.jpg",
+            "line": "photo.jpg 4.49 MB → 231 KB · 1920×1440 −95% Download ✕"
+        },
+        "target": {
+            "5": {
+                "kb": 5,
+                "bytes": 5020,
+                "size": "838x629",
+                "seconds": 0.9,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 4.90 KB · 838×629 −100% Download ✕"
+            },
+            "20": {
+                "kb": 19,
+                "bytes": 19766,
+                "size": "1638x1229",
+                "seconds": 1,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 19.3 KB · 1638×1229 −100% Download ✕"
+            },
+            "50": {
+                "kb": 49,
+                "bytes": 49831,
+                "size": "2560x1920",
+                "seconds": 1,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 48.7 KB · 2560×1920 −99% Download ✕"
+            },
+            "100": {
+                "kb": 98,
+                "bytes": 99877,
+                "size": "4000x3000",
+                "seconds": 1.5,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 97.5 KB · 4000×3000 −98% Download ✕"
+            },
+            "200": {
+                "kb": 199,
+                "bytes": 203769,
+                "size": "4000x3000",
+                "seconds": 1.5,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 199 KB · 4000×3000 −96% Download ✕"
+            },
+            "500": {
+                "kb": 499,
+                "bytes": 510581,
+                "size": "4000x3000",
+                "seconds": 1.5,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 499 KB · 4000×3000 −89% Download ✕"
+            },
+            "1024": {
+                "kb": 1008,
+                "bytes": 1031755,
+                "size": "4000x3000",
+                "seconds": 2.1,
+                "name": "photo-compressed.jpg",
+                "line": "photo.jpg 4.49 MB → 1,008 KB · 4000×3000 −78% Download ✕"
+            }
+        },
+        "targetWebp": {
+            "20": {
+                "kb": 20,
+                "bytes": 20218,
+                "size": "1638x1229",
+                "seconds": 4,
+                "name": "photo-compressed.webp",
+                "line": "photo.jpg 4.49 MB → 19.7 KB · 1638×1229 −100% Download ✕"
+            },
+            "100": {
+                "kb": 99,
+                "bytes": 101404,
+                "size": "4000x3000",
+                "seconds": 8.6,
+                "name": "photo-compressed.webp",
+                "line": "photo.jpg 4.49 MB → 99.0 KB · 4000×3000 −98% Download ✕"
+            }
+        },
+        "screenshot": {
+            "size": "1440x900",
+            "kb": 244
+        },
+        "screenshotSame": {
+            "kb": 244,
+            "bytes": 249631,
+            "size": "1440x900",
+            "seconds": 0.3,
+            "name": "screenshot-compressed.png",
+            "line": "screenshot.png 244 KB → 244 KB · 1440×900 Already optimised Download ✕"
+        },
+        "screenshotWebp": {
+            "kb": 38,
+            "bytes": 38996,
+            "size": "1440x900",
+            "seconds": 0.2,
+            "name": "screenshot-compressed.webp",
+            "line": "screenshot.png 244 KB → 38.1 KB · 1440×900 −84% Download ✕"
+        },
+        "screenshotJpg": {
+            "kb": 74,
+            "bytes": 75294,
+            "size": "1440x900",
+            "seconds": 0.1,
+            "name": "screenshot-compressed.jpg",
+            "line": "screenshot.png 244 KB → 73.5 KB · 1440×900 −70% Download ✕"
+        },
+        "screenshotTarget100": {
+            "kb": 76,
+            "bytes": 78180,
+            "size": "472x295",
+            "seconds": 0.2,
+            "name": "screenshot-compressed.png",
+            "line": "screenshot.png 244 KB → 76.3 KB · 472×295 −69% Download ✕"
+        },
+        "logo": {
+            "kb": 343,
+            "cornerPixel": [
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "logoWebp": {
+            "kb": 14,
+            "bytes": 13984,
+            "size": "800x800",
+            "seconds": 0.1,
+            "name": "badge-compressed.webp",
+            "line": "badge.png 343 KB → 13.7 KB · 800×800 −96% Download ✕",
+            "cornerPixel": [
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "logoJpg": {
+            "kb": 21,
+            "bytes": 21064,
+            "size": "800x800",
+            "seconds": 0.1,
+            "name": "badge-compressed.jpg",
+            "line": "badge.png 343 KB → 20.6 KB · 800×800 −94% Download ✕",
+            "cornerPixel": [
+                255,
+                255,
+                255,
+                255
+            ]
+        },
+        "exif": {
+            "inputHasExif": true,
+            "inputStored": "1600x1200",
+            "outputHasExif": false,
+            "outputHasCameraName": false,
+            "outputSize": "1200x1600",
+            "kb": 231
+        },
+        "batch": {
+            "sent": 31,
+            "accepted": 30,
+            "inputMB": 134.7,
+            "seconds": 7.4,
+            "zipMB": 33.5,
+            "notices": [
+                "You can compress up to 30 images at a time."
+            ]
+        },
+        "refused": {
+            "heic": {
+                "items": 0,
+                "notices": [
+                    "IMG_0001.heic: only JPG, PNG and WebP images are supported."
+                ],
+                "itemText": ""
+            },
+            "gif": {
+                "items": 0,
+                "notices": [
+                    "anim.gif: only JPG, PNG and WebP images are supported."
+                ],
+                "itemText": ""
+            },
+            "brokenJpg": {
+                "items": 1,
+                "notices": [],
+                "itemText": "broken.jpg 1.95 KB → 1.95 KB · 4000×3000 Already optimised Download ✕"
+            },
+            "over50MB": {
+                "items": 0,
+                "notices": [
+                    "1 file skipped because it is larger than 50 MB."
+                ],
+                "itemText": ""
+            }
+        },
+        "largestUploadBytes": 848,
+        "nonGetRequests": [
+            "POST /cdn-cgi/rum"
+        ]
+    },
+    "merge-errors": {
+        "tested": "2026-12-21",
+        "tool": "merge-pdf",
+        "machine": {
+            "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+            "memoryGB": 16,
+            "os": "Windows_NT 10.0.26300",
+            "chrome": "159.0.8154.59"
+        },
+        "passwordProtected": {
+            "items": [
+                "1 good.pdf 3.15 KB · 3 pages",
+                "2 locked.pdf 3.97 KB \"locked.pdf\" is password-protected. Remove the password first (open it with the password and save a copy), then try again."
+            ],
+            "notices": [
+                "Remove the files marked in red to continue."
+            ],
+            "mergeEnabled": false
+        },
+        "cutInHalf": {
+            "items": [
+                "1 good.pdf 3.15 KB · 3 pages",
+                "2 half.pdf 1.57 KB \"half.pdf\" could not be read. It may be damaged or not a real PDF."
+            ],
+            "notices": [
+                "Remove the files marked in red to continue."
+            ],
+            "mergeEnabled": false
+        },
+        "textFileRenamed": {
+            "items": [
+                "1 good.pdf 3.15 KB · 3 pages",
+                "2 notes.pdf 33 B \"notes.pdf\" could not be read. It may be damaged or not a real PDF."
+            ],
+            "notices": [
+                "Remove the files marked in red to continue."
+            ],
+            "mergeEnabled": false
+        },
+        "emptyFile": {
+            "items": [
+                "1 good.pdf 3.15 KB · 3 pages",
+                "2 empty.pdf 0 B \"empty.pdf\" could not be read. It may be damaged or not a real PDF."
+            ],
+            "notices": [
+                "Remove the files marked in red to continue."
+            ],
+            "mergeEnabled": false
+        },
+        "wordFile": {
+            "items": [
+                "1 good.pdf 3.15 KB · 3 pages"
+            ],
+            "notices": [
+                "Add at least one more PDF to merge."
+            ],
+            "mergeEnabled": false
+        },
+        "fiftyOneFiles": {
+            "accepted": 50,
+            "notices": [
+                "You can merge up to 50 files at a time."
+            ]
+        },
+        "largestUploadBytes": 849,
+        "nonGetRequests": [
+            "POST /cdn-cgi/rum"
+        ]
+    },
+    "merge-huge": {
+        "tested": "2026-12-21",
+        "tool": "merge-pdf",
+        "machine": {
+            "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+            "memoryGB": 16,
+            "os": "Windows_NT 10.0.26300",
+            "chrome": "159.0.8154.59"
+        },
+        "fifty40MBFiles": {
+            "files": 50,
+            "fileMB": 40.4,
+            "inputPages": 1000,
+            "inputMB": 2021.2,
+            "readSeconds": 7.2,
+            "fileErrors": 0,
+            "mergeSeconds": 6.5,
+            "message": "Done! Your merged PDF has 1,000 pages (1.97 GB). Download merged PDF",
+            "outputMB": 2021.2
+        },
+        "fifty80MBFiles": {
+            "files": 50,
+            "fileMB": 80.8,
+            "inputPages": 2000,
+            "inputMB": 4042.4,
+            "readSeconds": 22.2,
+            "fileErrors": 0,
+            "mergeSeconds": 4,
+            "message": "Merging failed: Array buffer allocation failed"
+        },
+        "largestUploadBytes": 854,
+        "nonGetRequests": [
+            "POST /cdn-cgi/rum"
+        ]
+    },
+    "merge-scale": {
+        "tested": "2026-12-21",
+        "tool": "merge-pdf",
+        "machine": {
+            "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+            "memoryGB": 16,
+            "os": "Windows_NT 10.0.26300",
+            "chrome": "159.0.8154.59"
+        },
+        "fiftyTextFiles": {
+            "files": 50,
+            "inputPages": 500,
+            "inputMB": 0.4,
+            "readSeconds": 0.3,
+            "mergeSeconds": 0.4,
+            "outputMB": 0.4,
+            "outputPages": 500
+        },
+        "twoLongFiles": {
+            "files": 2,
+            "inputPages": 2000,
+            "inputMB": 1.6,
+            "readSeconds": 0.3,
+            "mergeSeconds": 1.7,
+            "outputMB": 1.6,
+            "outputPages": 2000
+        },
+        "scanPageMB": 2,
+        "scans40MB": {
+            "files": 4,
+            "fileMB": 10.1,
+            "inputPages": 20,
+            "inputMB": 40.4,
+            "readSeconds": 0.1,
+            "mergeSeconds": 0.2,
+            "outputMB": 40.4,
+            "outputPages": 20
+        },
+        "scans120MB": {
+            "files": 6,
+            "fileMB": 20.2,
+            "inputPages": 60,
+            "inputMB": 121.3,
+            "readSeconds": 0.3,
+            "mergeSeconds": 0.5,
+            "outputMB": 121.3,
+            "outputPages": 60
+        },
+        "scans320MB": {
+            "files": 8,
+            "fileMB": 40.4,
+            "inputPages": 160,
+            "inputMB": 323.4,
+            "readSeconds": 1.1,
+            "mergeSeconds": 1.3,
+            "outputMB": 323.4,
+            "outputPages": 160
+        },
+        "scans650MB": {
+            "files": 16,
+            "fileMB": 40.4,
+            "inputPages": 320,
+            "inputMB": 646.8,
+            "readSeconds": 2.2,
+            "mergeSeconds": 2.1,
+            "outputMB": 646.8,
+            "outputPages": 320
+        },
+        "scans1300MB": {
+            "files": 32,
+            "fileMB": 40.4,
+            "inputPages": 640,
+            "inputMB": 1293.6,
+            "readSeconds": 6,
+            "mergeSeconds": 4.1,
+            "outputMB": 1293.6,
+            "outputPages": 640
+        },
+        "largestUploadBytes": 843,
+        "nonGetRequests": [
+            "POST /cdn-cgi/rum"
+        ]
+    },
+    "merge-survival": {
+        "tested": "2026-12-21",
+        "tool": "merge-pdf",
+        "machine": {
+            "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+            "memoryGB": 16,
+            "os": "Windows_NT 10.0.26300",
+            "chrome": "159.0.8154.59"
+        },
+        "before": {
+            "pages": 4,
+            "sizes": [
+                "595x842",
+                "612x792",
+                "1191x842",
+                "595x842"
+            ],
+            "rotations": [
+                0,
+                0,
+                0,
+                90
+            ],
+            "hasOutline": true,
+            "hasAcroForm": true,
+            "fields": [
+                {
+                    "name": "applicant.name",
+                    "value": "Ann Example"
+                }
+            ],
+            "annots": [
+                [
+                    {
+                        "subtype": "/Link",
+                        "uri": "(https://example.com/)",
+                        "destPage": null,
+                        "hasAppearance": false
+                    },
+                    {
+                        "subtype": "/Link",
+                        "uri": null,
+                        "destPage": 3,
+                        "hasAppearance": false
+                    }
+                ],
+                [
+                    {
+                        "subtype": "/Widget",
+                        "uri": null,
+                        "destPage": null,
+                        "hasAppearance": true
+                    }
+                ],
+                [],
+                []
+            ],
+            "title": "Feature test document"
+        },
+        "after": {
+            "pages": 5,
+            "sizes": [
+                "595x842",
+                "595x842",
+                "612x792",
+                "1191x842",
+                "595x842"
+            ],
+            "rotations": [
+                0,
+                0,
+                0,
+                0,
+                90
+            ],
+            "hasOutline": false,
+            "hasAcroForm": false,
+            "fields": [],
+            "annots": [
+                [],
+                [
+                    {
+                        "subtype": "/Link",
+                        "uri": "(https://example.com/)",
+                        "destPage": null,
+                        "hasAppearance": false
+                    },
+                    {
+                        "subtype": "/Link",
+                        "uri": null,
+                        "destPage": "missing",
+                        "hasAppearance": false
+                    }
+                ],
+                [
+                    {
+                        "subtype": "/Widget",
+                        "uri": null,
+                        "destPage": null,
+                        "hasAppearance": true
+                    }
+                ],
+                [],
+                []
+            ],
+            "title": null
+        },
+        "sameFileTwicePages": 8,
+        "largestUploadBytes": 840,
+        "nonGetRequests": [
+            "POST /cdn-cgi/rum"
+        ]
+    }
+}

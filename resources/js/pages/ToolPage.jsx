@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
 import AdSlot from '../components/AdSlot.jsx';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
@@ -97,36 +97,56 @@ function RecentTools({ current, site }) {
 }
 
 // First-hand results from config/tool-notes.php (English pages). Same markup as partials/tested-note.
+function NoteTable({ table }) {
+    return (
+        <div className="table-wrap">
+            <table className="compare-table">
+                <thead>
+                    <tr>
+                        {table.headers.map((h) => (
+                            <th key={h} scope="col">{h}</th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {table.rows.map((row) => (
+                        <tr key={row[0]}>
+                            {row.map((cell, i) => (i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
+}
+
 function TestedNote({ note }) {
     return (
         <>
             <h2 id="tested">We tested it</h2>
             <p className="text-sm text-muted">
-                Tested on the live site on <time dateTime={note.tested}>{formatDate(note.tested)}</time>, with sample files we made for the test.
+                Tested on the live site on <time dateTime={note.tested}>{formatDate(note.tested)}</time>, {note.with ?? 'with sample files we made for the test'}.
             </p>
             {note.paragraphs.map((p) => (
                 <p key={p.slice(0, 40)}>{p}</p>
             ))}
-            {note.table && (
-                <div className="table-wrap">
-                    <table className="compare-table">
-                        <thead>
-                            <tr>
-                                {note.table.headers.map((h) => (
-                                    <th key={h} scope="col">{h}</th>
-                                ))}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {note.table.rows.map((row) => (
-                                <tr key={row[0]}>
-                                    {row.map((cell, i) => (i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>))}
-                                </tr>
+            {note.table && <NoteTable table={note.table} />}
+            {(note.sections ?? []).map((section) => (
+                <Fragment key={section.heading}>
+                    <h3>{section.heading}</h3>
+                    {(section.paragraphs ?? []).map((p) => (
+                        <p key={p.slice(0, 40)}>{p}</p>
+                    ))}
+                    {section.table && <NoteTable table={section.table} />}
+                    {section.list?.length > 0 && (
+                        <ul>
+                            {section.list.map((item) => (
+                                <li key={item}>{item}</li>
                             ))}
-                        </tbody>
-                    </table>
-                </div>
-            )}
+                        </ul>
+                    )}
+                </Fragment>
+            ))}
             {note.limits?.length > 0 && (
                 <>
                     <h3>Limits</h3>

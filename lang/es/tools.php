@@ -1313,7 +1313,7 @@ return [
             ],
             [
                 'heading' => '¿Qué es una buena puntuación?',
-                'body' => 'La escala es logarítmica: pasar de 2 a 3 requiere muchos menos enlaces que pasar de 8 a 9. Las webs nuevas suelen empezar cerca de 0, los sitios pequeños consolidados suelen tener entre 2 y 4, las marcas conocidas entre 5 y 7, y solo los sitios más grandes de internet llegan a 9 o 10. Compara una web con otras de su mismo sector, no con las más grandes.',
+                'body' => 'La escala es logarítmica y, en la práctica, las puntuaciones se concentran en la parte alta. Cuando comprobamos 52 sitios en diciembre de 2026, todos los sitios conocidos obtuvieron 9 o más (google.com 9,99, bbc.co.uk 9,16), los sitios de herramientas populares entre 6,7 y 9,1, y dos blogs personales con entre 1.000 y 1.400 dominios de referencia obtuvieron 7,0 y 7,8. Un sitio con menos de tres meses obtuvo 0,18. Así que un 7 no significa una gran marca. Compara una web con otras de su mismo sector y mira también sus dominios de referencia y su posición global, no solo la puntuación.',
             ],
             [
                 'heading' => '¿Qué muestran los detalles del dominio?',

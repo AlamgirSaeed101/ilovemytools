@@ -2140,7 +2140,7 @@ return [
         'icon' => 'gauge',
         'popular' => false,
         'server' => true,
-        'updated' => '2026-11-16',
+        'updated' => '2026-12-21',
         'title' => 'Bulk Domain Authority Checker: Check 100 Sites Free',
         'description' => 'Free bulk domain authority checker: check up to 100 domains at once, no sign-up. See authority score, global rank and referring domains, export as CSV.',
         'h1' => 'Bulk Domain Authority Checker',
@@ -2163,7 +2163,7 @@ return [
             ['heading' => 'How do I check domain authority in bulk?', 'body' => 'Paste up to 100 domains or URLs, one per line, and click Check authority. Every site\'s OpenPageRank score, global rank and referring domains appear together in one sortable table, which you can download as a CSV. There is no sign-up, and you do not need to look each domain up separately.'],
             ['heading' => 'Free bulk domain rank checker: score and global rank for 100 sites', 'body' => 'For every domain you paste, up to 100 at a time, the results table shows its OpenPageRank score from 0 to 10, its global rank among all the domains OpenPageRank scores, and its number of referring domains. Sort by highest score, by domain A-Z or in your own order, then click Download CSV to take the domain, score, global rank and referring domains into a spreadsheet. That makes it a quick bulk domain rank checker for comparing competitors or a list of link prospects side by side.'],
             ['heading' => 'Is this the same as Moz Domain Authority?', 'body' => 'No. Domain Authority (DA) is a 0-100 score owned by Moz, and Domain Rating (DR) belongs to Ahrefs. This tool shows OpenPageRank, a 0-10 score calculated from the public Common Crawl web graph with the PageRank method. All of these measure the same idea, the strength of a site\'s links, but they are calculated differently, so the numbers can\'t be converted into each other.'],
-            ['heading' => 'What is a good score?', 'body' => 'The scale is logarithmic: moving from 2 to 3 takes far fewer links than moving from 8 to 9. New websites usually start near 0, small established sites often score 2-4, well-known brands 5-7, and only the largest sites on the internet reach 9 or 10. Compare a site with others in the same niche rather than with the biggest websites.'],
+            ['heading' => 'What is a good score?', 'body' => 'The scale is logarithmic, and in practice scores bunch near the top. When we checked 52 sites in December 2026, every well-known site scored 9 or more (google.com 9.99, bbc.co.uk 9.16), popular tool sites scored between 6.7 and 9.1, and two personal blogs with 1,000 to 1,400 referring domains scored 7.0 and 7.8. A site less than three months old scored 0.18. So a 7 does not mean a big brand. Compare a site with others in the same niche, and look at its referring domains and global rank as well as the score.'],
             ['heading' => 'What do the domain details show?', 'body' => 'Click Details next to any domain (it opens by itself when you check just one) to see its registrar, when it was registered and when it expires, its age, the IP address and the network that hosts it, its DNS and email providers, and whether its HTTPS certificate is valid and when it expires. The details come from the registry\'s public RDAP record, public DNS and the site\'s own certificate, so they are free and need no sign up.'],
         ],
         'faqs' => [

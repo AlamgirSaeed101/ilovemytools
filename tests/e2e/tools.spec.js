@@ -180,7 +180,7 @@ test.describe('Image tools', () => {
 
         // Rejects non-images.
         await page.getByTestId('file-input').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hi') });
-        await expect(page.getByText('only JPG, PNG and WebP images are supported')).toBeVisible();
+        await expect(page.locator('.tool-panel').getByText('only JPG, PNG and WebP images are supported')).toBeVisible();
     });
 
     test('format converters: WebP to PNG, PNG to JPG and JPG to PNG in batches', async ({ page }) => {

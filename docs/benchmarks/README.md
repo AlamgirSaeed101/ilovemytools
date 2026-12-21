@@ -65,3 +65,34 @@ node scripts/format-benchmark.mjs out.csv --save-images tmp/bench   # also keeps
 
 A full run is 24 images x up to 17 encodes (3 fixed + up to 7 binary-search steps each for WebP and AVIF), so up to 408 encodes; AVIF is the slow part, so expect several minutes.
 Results should match byte for byte with the same sharp/libvips build; other versions will drift slightly.
+
+## Speed and browser encoders (December 2026)
+
+Follow-up run on 2026-12-21 with the same 24 images and settings, for what October did not measure.
+
+- Script: `scripts/format-benchmark-speed.mjs`
+- Results: `format-benchmark-speed-2026-12.csv` (one row per image; times in milliseconds, each the median of 5 runs)
+- Machine: AMD Ryzen 5 3600 (12 threads), 16 GB, Windows 11, Node 26.14.0
+- sharp 0.35.6, libvips 8.18.8, mozjpeg 0826579, libwebp 1.6.0, libaom 3.15.3; Chrome 159.0.8154.59
+
+Medians of the 8 images per set:
+
+| Set | sharp encode ms (JPG / WebP / AVIF) | Chrome decode ms (JPG / WebP / AVIF) | Chrome canvas q0.8 vs sharp q80, JPG | same, WebP |
+| --- | --- | --- | --- | --- |
+| photo | 91.5 / 132.3 / 346.0 | 7.25 / 7.9 / 10.6 | 81.5 KB vs 50.7 KB (median 56.2% larger per image) | 23.8 KB vs 23.4 KB (1.8%) |
+| screenshot | 82.3 / 76.0 / 406.1 | 4.9 / 7.55 / 10.0 | 105.2 KB vs 83.1 KB (26.7%) | 54.0 KB vs 53.6 KB (0.9%) |
+| graphic | 34.4 / 64.3 / 250.1 | 2.4 / 5.5 / 6.45 | 27.6 KB vs 22.4 KB (25.7%) | 19.8 KB vs 18.8 KB (3.1%) |
+
+AVIF took 3.1 to 8.5 times as long to encode as the JPG of the same image. `canvas.toBlob('image/avif')`
+in Chrome 159 returned `image/png`: Chrome cannot encode AVIF from a canvas.
+
+Notes: encode time is `sharp(...).toBuffer()` from the PNG source, so it includes decoding the PNG, with
+sharp's default thread count. Decode time is `createImageBitmap(blob)` in Chrome, bytes already in memory.
+The sharp file sizes of this run match October's medians. SSIM of Chrome's files was not measured, so the
+size gap for JPG says nothing about quality. Timings are from one machine: compare formats, not machines.
+
+```sh
+npm i --no-save sharp
+node scripts/format-benchmark.mjs tmp/bench/check.csv --save-images tmp/bench
+node scripts/format-benchmark-speed.mjs tmp/bench
+```

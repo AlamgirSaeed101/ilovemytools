@@ -1418,7 +1418,7 @@ return [
             ],
             [
                 'heading' => 'Qu’est-ce qu’un bon score ?',
-                'body' => 'L’échelle est logarithmique : passer de 2 à 3 demande bien moins de liens que passer de 8 à 9. Les nouveaux sites démarrent souvent près de 0, les petits sites établis obtiennent souvent 2 à 4, les marques connues 5 à 7, et seuls les plus grands sites d’internet atteignent 9 ou 10. Comparez un site avec d’autres de sa thématique plutôt qu’avec les géants du web.',
+                'body' => 'L’échelle est logarithmique et, en pratique, les scores se concentrent vers le haut. Quand nous avons vérifié 52 sites en décembre 2026, tous les sites connus ont obtenu 9 ou plus (google.com 9,99, bbc.co.uk 9,16), les sites d’outils populaires entre 6,7 et 9,1, et deux blogs personnels comptant 1 000 à 1 400 domaines référents ont obtenu 7,0 et 7,8. Un site de moins de trois mois a obtenu 0,18. Un 7 ne signale donc pas une grande marque. Comparez un site avec d’autres de sa thématique, et regardez aussi ses domaines référents et son rang mondial, pas seulement le score.',
             ],
             [
                 'heading' => 'Que montrent les détails du domaine ?',
