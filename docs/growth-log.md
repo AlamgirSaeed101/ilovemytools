@@ -1,5 +1,28 @@
 # Growth log (newest first)
 
+## 2026-12-21 (SEO and growth)
+
+**Search health (Google, Search Console via OpenSEO; Bing Webmaster not connected, Bing metrics blank)**
+- 14-20 Dec: 2 impressions, 0 clicks (both 14 Dec). Previous 7 (7-13 Dec): 3 impressions, 0 clicks. Visibility is still about zero: confirmed.
+- /avif-to-webp and /domain-authority-checker: still "Crawled - currently not indexed"; last crawls 7 Oct and 18 Oct (no new crawl), canonical correct, robots allowed (confirmed via inspect_urls).
+- Freeze (ROUTINE.md rule 14) still on: January 2027 core update not known to have ended.
+
+**Best opportunities:** none qualify (0-2 impressions a day). Trend unverified.
+
+**Website action:** no change today: freeze on, no new crawl.
+
+**Retention:** no new GA4 pull; no experiment. Inconclusive.
+
+**Weekly summary (Monday):** no pages gained qualified traffic; no experiment running; nothing to continue, change or stop. Full weekly report is in docs/seo-weekly.md (20 Dec).
+
+**Next review:** about 1 Jan 2027, or earlier if inspect_urls shows a new crawl date or impressions pass ~10/day.
+
+### Keyword log
+Nothing qualifying today.
+
+### Change log
+No changes.
+
 ## 2026-12-20 (SEO and growth)
 
 **Search health (Google, Search Console via OpenSEO; Bing Webmaster not connected, Bing metrics blank)**
