@@ -119,7 +119,22 @@ function checkPage(url, html, issues) {
 }
 
 const started = Date.now();
-const sm = await request(`${SITE}/sitemap.xml`);
+
+// The GoDaddy/Cloudflare anti-bot firewall sometimes answers a fast crawl with an HTTP 200
+// "Please wait while your request is being verified..." page instead of the real one (see
+// .github/workflows/crawler-check.yml). That page has no title/description/canonical/H1
+// of its own, which would otherwise look like a real SEO defect on every field at once.
+const isChallenge = (body) => /Please wait while your request is being verified|>\s*One moment, please/i.test(body);
+
+let sm = await request(`${SITE}/sitemap.xml`);
+for (let attempt = 0; attempt < 2 && sm.status === 200 && isChallenge(sm.body); attempt++) {
+    await new Promise((r) => setTimeout(r, 90000));
+    sm = await request(`${SITE}/sitemap.xml`);
+}
+if (sm.status === 200 && isChallenge(sm.body)) {
+    console.log('FATAL sitemap.xml stuck behind an anti-bot challenge page after 3 attempts over 3 minutes - crawl could not run (owner: check the GoDaddy/Sucuri firewall rule for /sitemap.xml).');
+    process.exit(1);
+}
 if (sm.status !== 200) {
     console.log(`FATAL sitemap.xml returned ${sm.status} ${sm.error || ''}`);
     process.exit(1);
@@ -130,12 +145,6 @@ const issues = [];
 const internal = new Set();
 const external = new Map(); // url -> first page that links to it
 const slow = [];
-
-// The GoDaddy/Cloudflare anti-bot firewall sometimes answers a fast crawl with an HTTP 200
-// "Please wait while your request is being verified..." page instead of the real one (see
-// .github/workflows/crawler-check.yml). That page has no title/description/canonical/H1
-// of its own, which would otherwise look like a real SEO defect on every field at once.
-const isChallenge = (body) => /Please wait while your request is being verified|>\s*One moment, please/i.test(body);
 
 function harvestPage(url, res) {
     const { hreflangs, links } = checkPage(url, res.body, issues);
