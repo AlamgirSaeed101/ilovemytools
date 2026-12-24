@@ -103,3 +103,5 @@ Tools already announced on LinkedIn (one per line: date and slug). The daily rou
 2026-12-22 avif-to-png company
 2026-12-23 avif-to-webp personal
 2026-12-23 avif-to-webp company
+2026-12-24 edit-pdf personal
+2026-12-24 edit-pdf company
