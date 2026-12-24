@@ -101,16 +101,34 @@ scp -q "${SSH_OPTS[@]}" -P "$PORT" scripts/cpanel/index.public_html.php "$USER_N
 printf '\n\n' | remote 'bash ~/deploy.sh'
 
 echo "== 7. Smoke test"
+# A page passes only when it answers 200 with the site's own content. The host's firewall
+# (Imunify360 at GoDaddy) sometimes answers with a "One moment, please..." check page that is
+# also a 200, so the status alone proves nothing. When that page comes back, the same URL is
+# fetched on the server itself, behind the firewall, and that answer is judged.
+is_check_page() { grep -qiE 'Please wait while your request is being verified|One moment, please' "$1"; }
+is_real_page() { grep -qE 'ILoveMyTools|<urlset|<sitemapindex' "$1"; }
+SMOKE="$TMP/smoke.html"
 sleep 30
 for p in / /word-counter /fr/merge-pdf /sitemap.xml; do
-    code=000
+    ok=0
     for try in 1 2 3; do
-        code="$(curl -s -m 30 -o /dev/null -w '%{http_code}' "https://ilovemytools.store$p" || true)"
-        echo "$p $code (try $try)"
-        [ "$code" = 200 ] && break
+        code="$(curl -s -m 30 -o "$SMOKE" -w '%{http_code}' "https://ilovemytools.store$p" || true)"
+        if [ "$code" = 200 ] && is_check_page "$SMOKE"; then
+            echo "$p firewall check page (try $try): asking the server itself"
+            # The path comes from the fixed list above, so it is safe inside the remote command.
+            remote "curl -sk -m 30 -w '\n%{http_code}' --resolve ilovemytools.store:443:\$(hostname -i | awk '{print \$1}') 'https://ilovemytools.store$p'" > "$SMOKE" 2>/dev/null || true
+            code="$(tail -n 1 "$SMOKE" | tr -d '\r')"
+            where="on the server"
+        else
+            where="public"
+        fi
+        if [ "$code" = 200 ] && is_real_page "$SMOKE" && ! is_check_page "$SMOKE"; then
+            echo "$p 200, real page, $where (try $try)"; ok=1; break
+        fi
+        echo "$p $code, not the real page, $where (try $try)"
         sleep 15
     done
-    [ "$code" = 200 ] || { echo "ERROR: $p is not answering 200 after the deploy." >&2; exit 1; }
+    [ "$ok" = 1 ] || { echo "ERROR: $p is not answering 200 with the real page after the deploy." >&2; exit 1; }
 done
 
 echo "== 8. Caches and search engines"
