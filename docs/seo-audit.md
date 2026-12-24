@@ -161,3 +161,4 @@ Written by the daily SEO/GEO/AEO routine (rule 14 of `docs/ROUTINE.md`). One lin
 - 2026-12-22 health · 259 pages, 12 internal + 91 outbound checked · 1 internal-link-broken: /cdn-cgi/l/email-protection 404, an edge/firewall mailto rewrite (our templates only emit plain mailto:, not code-fixable, NEW) · same_as/badges unchanged, all live; Semrush still disabled; CI green.
 
 - 2026-12-23 health · 259 pages, 12 internal + 91 outbound checked · 1 internal-link-broken (cdn-cgi mailto rewrite, unchanged, not code-fixable) · 1 server-error-transient (png-to-jpg anti-bot) · same_as/badges unchanged, all live; Semrush still disabled; CI green.
+- 2026-12-24 health · 259 pages, 11 internal + 79 outbound checked · 114 server-error-transient (anti-bot firewall challenge, no change, within normal range) · same_as/badges unchanged, all live, Hype Star listing still free (no sponsored+paid upgrade); Semrush still disabled; CI green.
