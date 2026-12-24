@@ -6,6 +6,10 @@
             <h1 class="hero__title">{{ t('Free Online Tools for PDF, Image & Text') }}</h1>
             <p class="hero__lead">{{ t('Access {count} free online tools. 100% free, private and secure.', ['count' => $registry->all()->count()]) }}</p>
             <p class="hero__lead">{{ t('Every tool you need for PDFs, images, text, maths and code, right in your browser. All are 100% free and private: merge PDFs, compress images, count words, make QR codes and more in just a few clicks.') }}</p>
+            {{-- Owner's pick (24 Dec 2026): itch.io's widget for the game Ultimate Chaos Run. Same widget as in Home.jsx. --}}
+            <div class="hero__embed">
+                <iframe title="Ultimate Chaos Run by Nana Gaming Studio (itch.io)" src="https://itch.io/embed/5738765?link_color=fa765b" width="552" height="167" loading="lazy"><a href="https://nanagamingstudio.itch.io/ultimate-chaos-run">Ultimate Chaos Run by Nana Gaming Studio</a></iframe>
+            </div>
         </div>
     </section>
 

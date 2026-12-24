@@ -201,6 +201,21 @@ export default function Home() {
                             {t('Explore Tools')} <Icon name="arrow" className="icon size-4 rtl:-scale-x-100" />
                         </a>
 
+                        {/* Owner's pick (24 Dec 2026): itch.io's widget for the game Ultimate Chaos Run. The box keeps the
+                            widget's own height, so nothing moves when it loads. */}
+                        <div className="mx-auto mt-10 h-[167px] w-full max-w-[552px] overflow-hidden rounded-xl">
+                            <iframe
+                                title="Ultimate Chaos Run by Nana Gaming Studio (itch.io)"
+                                src="https://itch.io/embed/5738765?link_color=fa765b"
+                                width="552"
+                                height="167"
+                                loading="lazy"
+                                className="block h-[167px] w-full border-0"
+                            >
+                                <a href="https://nanagamingstudio.itch.io/ultimate-chaos-run">Ultimate Chaos Run by Nana Gaming Studio</a>
+                            </iframe>
+                        </div>
+
                         {/* Centre card */}
                         <div className="relative mx-auto mt-12 max-w-[440px] overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#3b82f6,#2563eb_55%,#1d4ed8)] px-7 py-7 text-white shadow-[0_24px_50px_-20px_rgb(37_99_235/0.75)]">
                             <span className="mx-auto mb-3 grid size-11 place-items-center rounded-xl bg-white/20 ring-1 ring-white/30 [&_svg]:size-5">

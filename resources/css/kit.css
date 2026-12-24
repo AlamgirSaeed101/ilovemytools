@@ -617,6 +617,23 @@ h3 {
     font-size: clamp(1.02rem, 2vw, 1.2rem);
 }
 
+/* itch.io game widget in the home hero. The box keeps the widget's own height so nothing moves when it loads. */
+.hero__embed {
+    width: 100%;
+    max-width: 552px;
+    height: 167px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.hero__embed iframe {
+    display: block;
+    width: 100%;
+    height: 167px;
+    border: 0;
+}
+
 /* ---------- Chips ---------- */
 
 .chips {
