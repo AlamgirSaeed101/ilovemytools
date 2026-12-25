@@ -1,4 +1,11 @@
 {
-  "updated": "2026-12-24",
-  "outbound": {}
+  "updated": "2026-12-25",
+  "outbound": {
+    "https://www.loc.gov/preservation/digital/formats/fdd/fdd000030.shtml": {
+      "days": 1,
+      "last": "2026-12-25",
+      "why": "503",
+      "linkedFrom": "https://ilovemytools.store/guides/how-to-convert-word-to-pdf"
+    }
+  }
 }
