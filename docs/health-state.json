@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "outbound": {
     "https://www.loc.gov/preservation/digital/formats/fdd/fdd000030.shtml": {
-      "days": 1,
-      "last": "2026-12-25",
+      "days": 2,
+      "last": "2026-12-26",
       "why": "503",
-      "linkedFrom": "https://ilovemytools.store/guides/how-to-convert-word-to-pdf"
+      "linkedFrom": "https://ilovemytools.store/guides/how-to-fix-a-sideways-or-upside-down-pdf"
+    },
+    "https://openpagerank.keywordseverywhere.com/methodology": {
+      "days": 1,
+      "last": "2026-12-26",
+      "why": "503",
+      "linkedFrom": "https://ilovemytools.store/domain-authority-checker"
     }
   }
 }
