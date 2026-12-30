@@ -109,3 +109,5 @@ Tools already announced on LinkedIn (one per line: date and slug). The daily rou
 2026-12-25 readability-checker company
 2026-12-28 edit-pdf personal
 2026-12-28 edit-pdf company
+2026-12-30 ai-content-detector personal
+2026-12-30 ai-content-detector company
