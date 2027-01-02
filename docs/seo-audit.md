@@ -169,3 +169,5 @@ Written by the daily SEO/GEO/AEO routine (rule 14 of `docs/ROUTINE.md`). One lin
 - 2026-12-30 health (report-only) · 259 pages, 10 internal + 78 outbound checked · 188 server-error-transient (anti-bot, within normal range) + 1 internal-link-broken (cdn-cgi mailto, known) · badges/same_as unchanged, all live · Semrush still disabled · fixes proposed, none applied
 - 2026-12-31 health (report-only) · 259 pages, 12 internal + 92 outbound checked · 1 internal-link-broken (cdn-cgi mailto rewrite, known, unchanged) · badges/same_as unchanged, all live · Semrush still disabled (account_disabled) · fixes proposed, none applied
 2027-01-01 health (report-only) · 259 pages, 12 internal + 90 outbound checked · 44 server-error-transient (anti-bot, in range) + 1 internal-link-broken (cdn-cgi mailto, known) · badges/same_as unchanged · Semrush disabled · fixes proposed, none applied
+
+2027-01-02 health (report-only) · 259 pages, 12 internal + 92 outbound checked · 1 internal-link-broken (cdn-cgi mailto, known, unchanged) · badges/same_as unchanged, all live (Hype Star listing reverified) · Semrush disabled · fixes proposed, none applied
